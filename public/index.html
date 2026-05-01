@@ -1,0 +1,3975 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+    
+    <meta property="og:title" content="Mio Media - Share Your Moment" />
+    <meta property="og:description" content="✨ Social media platform untuk berbagi foto, video, musik, dan temukan teman baru!" />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://mio-media.my.id/" />
+    <meta property="og:image" content="https://c.termai.cc/i138/ohXk.jpg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Mio Media - Social Media Platform" />
+    <meta property="og:site_name" content="Mio Media" />
+    <meta property="og:locale" content="id_ID" />
+    
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Mio Media - Share Your Moment" />
+    <meta name="twitter:description" content="Bagikan momen terbaikmu di Mio Media!" />
+    <meta name="twitter:image" content="https://c.termai.cc/i138/ohXk.jpg" />
+    
+    <link rel="icon" type="image/x-icon" href="https://c.termai.cc/i153/caFGKy.jpg">
+    <link rel="shortcut icon" type="image/x-icon" href="https://c.termai.cc/i153/caFGKy.jpg">
+    <link rel="apple-touch-icon" href="https://c.termai.cc/i153/caFGKy.jpg">
+    
+    <title>Mio Media - Share Your Moment</title>
+    
+    <style>
+        :root {
+            --bg-primary: #ffffff;
+            --bg-secondary: #f8f9fa;
+            --bg-tertiary: #f0f2f5;
+            --text-primary: #333333;
+            --text-secondary: #666666;
+            --text-tertiary: #999999;
+            --border-color: #eeeeee;
+            --accent-color: #667eea;
+            --accent-hover: #5a6fd6;
+            --accent-light: rgba(102, 126, 234, 0.1);
+            --danger-color: #e74c3c;
+            --danger-hover: #c0392b;
+            --success-color: #27ae60;
+            --warning-color: #f39c12;
+            --info-color: #3498db;
+            --shadow-color: rgba(0, 0, 0, 0.05);
+            --shadow-hover: rgba(0, 0, 0, 0.1);
+            --card-bg: #ffffff;
+            --input-bg: #ffffff;
+            --input-border: #dddddd;
+            --modal-overlay: rgba(0, 0, 0, 0.5);
+            --verified-bg: #1da1f2;
+            --verified-color: #ffffff;
+            --admin-badge-bg: #e74c3c;
+            --like-color: #e74c3c;
+            --transition-speed: 0.3s;
+            --music-color: #1db954;
+        }
+
+        [data-theme="dark"] {
+            --bg-primary: #1a1a1a;
+            --bg-secondary: #2d2d2d;
+            --bg-tertiary: #333333;
+            --text-primary: #ffffff;
+            --text-secondary: #cccccc;
+            --text-tertiary: #999999;
+            --border-color: #404040;
+            --accent-color: #818cf8;
+            --accent-hover: #6366f1;
+            --accent-light: rgba(129, 140, 248, 0.15);
+            --danger-color: #ef4444;
+            --danger-hover: #dc2626;
+            --success-color: #10b981;
+            --warning-color: #f59e0b;
+            --info-color: #3b82f6;
+            --shadow-color: rgba(0, 0, 0, 0.3);
+            --shadow-hover: rgba(0, 0, 0, 0.4);
+            --card-bg: #2d2d2d;
+            --input-bg: #333333;
+            --input-border: #404040;
+            --modal-overlay: rgba(0, 0, 0, 0.8);
+            --verified-bg: #1da1f2;
+            --admin-badge-bg: #ef4444;
+            --like-color: #ef4444;
+            --music-color: #1db954;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+        }
+
+        html, body {
+            width: 100%;
+            height: 100%;
+            overflow-x: hidden;
+            background: var(--bg-secondary);
+        }
+
+        #app {
+            width: 100%;
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+            background: var(--bg-primary);
+        }
+
+        .loading-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.5);
+            backdrop-filter: blur(3px);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            z-index: 9999;
+            opacity: 0;
+            visibility: hidden;
+            transition: opacity 0.2s ease, visibility 0.2s ease;
+        }
+
+        .loading-overlay.active {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        .loading-spinner-large {
+            width: 50px;
+            height: 50px;
+            border: 4px solid var(--bg-tertiary);
+            border-top-color: var(--accent-color);
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+        }
+
+        @keyframes spin {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+
+        @keyframes slideUp {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+            100% { transform: scale(1); }
+        }
+
+        @keyframes popIn {
+            from { opacity: 0; transform: scale(0.8); }
+            to { opacity: 1; transform: scale(1); }
+        }
+
+        @keyframes verifiedGlow {
+            0% { box-shadow: 0 0 0 0 rgba(29, 161, 242, 0.4); }
+            50% { box-shadow: 0 0 0 4px rgba(29, 161, 242, 0.2); }
+            100% { box-shadow: 0 0 0 0 rgba(29, 161, 242, 0); }
+        }
+
+        header {
+            background: var(--bg-primary);
+            padding: 12px 16px;
+            border-bottom: 1px solid var(--border-color);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-shrink: 0;
+            position: relative;
+            z-index: 10;
+        }
+
+        .logo {
+            font-size: 22px;
+            font-weight: bold;
+            background: linear-gradient(135deg, var(--accent-color), #a855f7);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .user-info {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .profile-pic-small {
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 2px solid var(--accent-color);
+        }
+
+        .header-actions {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .theme-toggle {
+            background: none;
+            border: none;
+            font-size: 20px;
+            cursor: pointer;
+            padding: 8px;
+            border-radius: 50%;
+            color: var(--text-primary);
+            transition: all 0.3s ease;
+        }
+
+        .theme-toggle:hover {
+            background: var(--bg-tertiary);
+            transform: rotate(180deg);
+        }
+
+        #logoutBtn {
+            background: none;
+            border: 1px solid var(--accent-color);
+            color: var(--accent-color);
+            padding: 4px 10px;
+            border-radius: 20px;
+            font-size: 13px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        #logoutBtn:hover {
+            background: var(--accent-color);
+            color: white;
+            transform: scale(1.05);
+        }
+
+        main {
+            flex: 1;
+            overflow-y: auto;
+            padding: 12px;
+            background: var(--bg-secondary);
+            -webkit-overflow-scrolling: touch;
+        }
+
+        .bottom-nav {
+            display: flex;
+            background: var(--bg-primary);
+            border-top: 1px solid var(--border-color);
+            padding: 8px 0 10px;
+            justify-content: space-around;
+            flex-shrink: 0;
+            position: relative;
+            z-index: 10;
+        }
+
+        .bottom-nav button {
+            background: none;
+            border: none;
+            font-size: 24px;
+            padding: 6px 16px;
+            border-radius: 40px;
+            color: var(--text-tertiary);
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .bottom-nav button.active {
+            background: var(--accent-light);
+            color: var(--accent-color);
+            transform: scale(1.1);
+        }
+
+        .auth-container {
+            max-width: 400px;
+            margin: 20px auto;
+            background: var(--card-bg);
+            padding: 25px;
+            border-radius: 24px;
+            box-shadow: 0 2px 10px var(--shadow-color);
+            animation: slideUp 0.5s ease;
+        }
+
+        .auth-container h2 {
+            text-align: center;
+            margin-bottom: 20px;
+            color: var(--text-primary);
+        }
+
+        .auth-container input {
+            width: 100%;
+            padding: 14px;
+            margin: 8px 0;
+            border: 1px solid var(--input-border);
+            border-radius: 12px;
+            font-size: 16px;
+            background: var(--input-bg);
+            color: var(--text-primary);
+            transition: all 0.3s ease;
+        }
+
+        .auth-container input:focus {
+            outline: none;
+            border-color: var(--accent-color);
+            box-shadow: 0 0 0 3px var(--accent-light);
+        }
+
+        .auth-container button {
+            width: 100%;
+            padding: 14px;
+            background: linear-gradient(135deg, var(--accent-color), #a855f7);
+            color: white;
+            border: none;
+            border-radius: 12px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            margin-top: 15px;
+            transition: all 0.3s ease;
+        }
+
+        .auth-container button:hover {
+            transform: scale(1.02);
+            box-shadow: 0 4px 12px var(--shadow-hover);
+        }
+
+        .auth-container .toggle {
+            text-align: center;
+            margin-top: 15px;
+            color: var(--accent-color);
+            cursor: pointer;
+        }
+
+        .feed {
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .post-card {
+            background: var(--card-bg);
+            border-radius: 16px;
+            margin-bottom: 16px;
+            box-shadow: 0 2px 8px var(--shadow-color);
+            overflow: hidden;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .post-card:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px var(--shadow-hover);
+        }
+
+        .post-header {
+            padding: 12px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            cursor: pointer;
+        }
+
+        .post-header:hover {
+            background: var(--bg-tertiary);
+        }
+
+        .post-header img {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            object-fit: cover;
+        }
+
+        .post-header .username {
+            font-weight: 600;
+            font-size: 15px;
+            color: var(--text-primary);
+        }
+
+        .verified-badge {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            background: linear-gradient(135deg, #1da1f2, #0d8bd9) !important;
+            color: white !important;
+            width: 20px;
+            height: 20px;
+            border-radius: 50%;
+            font-size: 12px;
+            margin-left: 6px;
+            font-weight: bold;
+            box-shadow: 0 2px 6px rgba(29, 161, 242, 0.4);
+            animation: verifiedGlow 2s ease-in-out infinite;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .verified-badge:hover {
+            transform: scale(1.15);
+            box-shadow: 0 4px 12px rgba(29, 161, 242, 0.6);
+        }
+
+        .verified-badge::before {
+            content: "✓";
+            display: block;
+            line-height: 1;
+            margin-top: -1px;
+            font-weight: bold;
+        }
+
+        .admin-badge {
+            background: linear-gradient(135deg, #f5576c, #f093fb) !important;
+            color: white !important;
+            padding: 4px 12px !important;
+            border-radius: 30px !important;
+            font-size: 11px !important;
+            font-weight: 700 !important;
+            margin-left: 8px !important;
+            display: inline-flex !important;
+            align-items: center !important;
+            gap: 5px !important;
+            letter-spacing: 0.5px;
+            box-shadow: 0 2px 8px rgba(245, 87, 108, 0.3);
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+
+        .admin-badge:hover {
+            transform: scale(1.05);
+            box-shadow: 0 4px 15px rgba(245, 87, 108, 0.5);
+        }
+
+        .admin-badge::before {
+            content: "👑";
+            font-size: 12px;
+            margin-right: 2px;
+        }
+
+        .profile-verified-sticker {
+            position: absolute;
+            bottom: 0;
+            right: 0;
+            background: linear-gradient(135deg, #1da1f2, #0d8bd9);
+            border-radius: 50%;
+            width: 28px;
+            height: 28px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 14px;
+            font-weight: bold;
+            border: 3px solid var(--bg-primary);
+            box-shadow: 0 2px 8px rgba(0,0,0,0.2);
+            animation: verifiedGlow 2s ease-in-out infinite;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            z-index: 2;
+        }
+
+        .profile-verified-sticker:hover {
+            transform: scale(1.1);
+        }
+
+        .profile-verified-sticker::before {
+            content: "✓";
+        }
+
+        .following-badge {
+            display: inline-flex;
+            align-items: center;
+            background: rgba(102, 126, 234, 0.1);
+            color: var(--accent-color);
+            font-size: 11px;
+            font-weight: 600;
+            padding: 3px 8px;
+            border-radius: 30px;
+            margin-left: 6px;
+            border: 1px solid var(--accent-color);
+        }
+
+        .post-media {
+            width: 100%;
+            max-height: 450px;
+            object-fit: contain;
+            background: #000;
+            cursor: pointer;
+        }
+
+        .post-media-container {
+            position: relative;
+            width: 100%;
+            background: #000;
+            display: flex;
+            overflow-x: auto;
+            scroll-snap-type: x mandatory;
+            -webkit-overflow-scrolling: touch;
+            scrollbar-width: none;
+        }
+
+        .post-media-container::-webkit-scrollbar {
+            display: none;
+        }
+
+        .media-item {
+            flex: 0 0 100%;
+            scroll-snap-align: start;
+            position: relative;
+        }
+
+        .media-counter {
+            position: absolute;
+            top: 10px;
+            right: 10px;
+            background: rgba(0, 0, 0, 0.6);
+            color: white;
+            padding: 4px 10px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 600;
+            z-index: 2;
+            backdrop-filter: blur(5px);
+        }
+
+        .media-dots {
+            position: absolute;
+            bottom: 10px;
+            left: 50%;
+            transform: translateX(-50%);
+            display: flex;
+            gap: 6px;
+            z-index: 2;
+            background: rgba(0, 0, 0, 0.3);
+            padding: 6px 12px;
+            border-radius: 20px;
+            backdrop-filter: blur(5px);
+        }
+
+        .media-dot {
+            width: 6px;
+            height: 6px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.5);
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .media-dot.active {
+            width: 20px;
+            border-radius: 10px;
+            background: var(--accent-color);
+        }
+
+        .music-indicator {
+            position: absolute;
+            bottom: 45px;
+            right: 10px;
+            background: rgba(0, 0, 0, 0.7);
+            color: var(--music-color);
+            padding: 6px 12px;
+            border-radius: 30px;
+            font-size: 12px;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            z-index: 2;
+            backdrop-filter: blur(5px);
+            border: 1px solid var(--music-color);
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .music-indicator:hover {
+            transform: scale(1.05);
+        }
+
+        .sound-indicator {
+            position: absolute;
+            bottom: 10px;
+            left: 10px;
+            background: rgba(0, 0, 0, 0.6);
+            color: white;
+            padding: 5px 10px;
+            border-radius: 20px;
+            font-size: 11px;
+            z-index: 3;
+            cursor: pointer;
+            backdrop-filter: blur(5px);
+            transition: all 0.3s ease;
+        }
+
+        .sound-indicator:hover {
+            transform: scale(1.05);
+        }
+
+        .post-caption {
+            padding: 12px;
+            font-size: 14px;
+            color: var(--text-primary);
+        }
+
+        .post-actions {
+            padding: 8px 12px;
+            border-top: 1px solid var(--border-color);
+            display: flex;
+            gap: 20px;
+        }
+
+        .post-actions button {
+            background: none;
+            border: none;
+            font-size: 14px;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+            cursor: pointer;
+            color: var(--text-secondary);
+            padding: 5px 10px;
+            border-radius: 20px;
+            transition: all 0.3s ease;
+        }
+
+        .post-actions button:hover {
+            background: var(--bg-tertiary);
+            transform: scale(1.05);
+        }
+
+        .post-actions button.liked {
+            color: var(--like-color);
+        }
+
+        .upload-container {
+            max-width: 500px;
+            margin: 0 auto;
+            background: var(--card-bg);
+            padding: 20px;
+            border-radius: 24px;
+            box-shadow: 0 2px 10px var(--shadow-color);
+        }
+
+        .upload-container h2 {
+            color: var(--text-primary);
+            margin-bottom: 15px;
+        }
+
+        .upload-container textarea {
+            width: 100%;
+            padding: 14px;
+            margin: 10px 0;
+            border: 1px solid var(--input-border);
+            border-radius: 12px;
+            font-size: 16px;
+            background: var(--input-bg);
+            color: var(--text-primary);
+            transition: all 0.3s ease;
+        }
+
+        .upload-container textarea:focus {
+            outline: none;
+            border-color: var(--accent-color);
+            box-shadow: 0 0 0 3px var(--accent-light);
+        }
+
+        .file-input-container {
+            margin: 15px 0;
+        }
+
+        .file-input-label {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 14px;
+            background: var(--bg-tertiary);
+            border: 2px dashed var(--accent-color);
+            border-radius: 12px;
+            cursor: pointer;
+            color: var(--text-primary);
+            transition: all 0.3s ease;
+        }
+
+        .file-input-label:hover {
+            background: var(--accent-light);
+            transform: scale(1.02);
+        }
+
+        #mediaFiles {
+            display: none;
+        }
+
+        .selected-files {
+            margin: 10px 0;
+            max-height: 200px;
+            overflow-y: auto;
+        }
+
+        .file-preview-item {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 8px;
+            background: var(--bg-tertiary);
+            border-radius: 8px;
+            margin-bottom: 5px;
+        }
+
+        .file-preview-item img,
+        .file-preview-item video {
+            width: 40px;
+            height: 40px;
+            border-radius: 4px;
+            object-fit: cover;
+        }
+
+        .file-preview-item .remove-file {
+            background: var(--danger-color);
+            color: white;
+            border: none;
+            width: 20px;
+            height: 20px;
+            border-radius: 50%;
+            cursor: pointer;
+        }
+
+        .music-input-container {
+            margin: 15px 0;
+            padding: 10px;
+            background: var(--bg-tertiary);
+            border-radius: 12px;
+        }
+
+        .music-input-label {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 10px;
+            background: var(--bg-primary);
+            border: 1px solid var(--music-color);
+            border-radius: 30px;
+            cursor: pointer;
+            color: var(--music-color);
+            transition: all 0.3s ease;
+        }
+
+        .music-input-label:hover {
+            background: var(--music-color);
+            color: white;
+        }
+
+        #musicFile {
+            display: none;
+        }
+
+        .selected-music {
+            margin-top: 10px;
+            padding: 8px;
+            background: var(--bg-primary);
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .selected-music .remove-music {
+            background: var(--danger-color);
+            color: white;
+            border: none;
+            width: 20px;
+            height: 20px;
+            border-radius: 50%;
+            cursor: pointer;
+        }
+
+        .upload-container button {
+            width: 100%;
+            padding: 14px;
+            background: linear-gradient(135deg, var(--accent-color), #a855f7);
+            color: white;
+            border: none;
+            border-radius: 12px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            margin-top: 15px;
+            transition: all 0.3s ease;
+        }
+
+        .upload-container button:hover:not(:disabled) {
+            transform: scale(1.02);
+            box-shadow: 0 4px 12px var(--shadow-hover);
+        }
+
+        .upload-container button:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+        }
+
+        /* Edit Profile */
+        .edit-profile-container {
+            max-width: 500px;
+            margin: 0 auto;
+        }
+
+        .edit-profile-card {
+            background: var(--card-bg);
+            border-radius: 24px;
+            overflow: hidden;
+            box-shadow: 0 4px 20px var(--shadow-color);
+        }
+
+        .edit-profile-avatar-section {
+            display: flex;
+            justify-content: center;
+            margin-top: 20px;
+            position: relative;
+        }
+
+        .edit-profile-avatar-preview {
+            width: 100px;
+            height: 100px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 4px solid var(--accent-color);
+            background: var(--card-bg);
+            cursor: pointer;
+        }
+
+        .edit-profile-avatar-upload {
+            position: absolute;
+            bottom: 5px;
+            right: 5px;
+            background: var(--accent-color);
+            border: none;
+            width: 32px;
+            height: 32px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            font-size: 16px;
+            transition: all 0.3s ease;
+        }
+
+        .edit-profile-avatar-upload:hover {
+            transform: scale(1.1);
+        }
+
+        .edit-profile-form {
+            padding: 20px;
+        }
+
+        .edit-profile-field {
+            margin-bottom: 20px;
+        }
+
+        .edit-profile-field label {
+            display: block;
+            font-weight: 600;
+            font-size: 14px;
+            color: var(--text-primary);
+            margin-bottom: 8px;
+        }
+
+        .edit-profile-field textarea {
+            width: 100%;
+            padding: 14px;
+            border: 2px solid var(--input-border);
+            border-radius: 16px;
+            font-size: 14px;
+            background: var(--input-bg);
+            color: var(--text-primary);
+            resize: none;
+            transition: all 0.3s ease;
+        }
+
+        .edit-profile-field textarea:focus {
+            outline: none;
+            border-color: var(--accent-color);
+            box-shadow: 0 0 0 3px var(--accent-light);
+        }
+
+        .edit-profile-bio-count {
+            font-size: 11px;
+            color: var(--text-tertiary);
+            text-align: right;
+            margin-top: 5px;
+        }
+
+        /* Wallpaper Settings Styles */
+        .wallpaper-settings-container {
+            background: var(--card-bg);
+            border-radius: 20px;
+            overflow: hidden;
+            margin-top: 20px;
+            border: 1px solid var(--border-color);
+        }
+
+        .wallpaper-header {
+            padding: 16px;
+            border-bottom: 1px solid var(--border-color);
+            background: var(--bg-tertiary);
+        }
+
+        .wallpaper-header label {
+            font-weight: 600;
+            color: var(--text-primary);
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .wallpaper-preview-area {
+            position: relative;
+            height: 180px;
+            background-size: cover;
+            background-position: center;
+            transition: all 0.3s ease;
+            overflow: hidden;
+        }
+
+        .wallpaper-preview-area video {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .wallpaper-preview-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0,0,0,0.4);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            backdrop-filter: blur(2px);
+            pointer-events: none;
+        }
+
+        .wallpaper-preview-text {
+            color: white;
+            font-size: 14px;
+            font-weight: 600;
+            text-shadow: 0 1px 2px rgba(0,0,0,0.3);
+            background: rgba(0,0,0,0.5);
+            padding: 6px 12px;
+            border-radius: 20px;
+        }
+
+        .wallpaper-tabs {
+            display: flex;
+            gap: 6px;
+            padding: 12px;
+            background: var(--bg-tertiary);
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .wallpaper-tab {
+            flex: 1;
+            padding: 8px;
+            border: none;
+            background: transparent;
+            color: var(--text-secondary);
+            border-radius: 30px;
+            font-size: 12px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 5px;
+        }
+
+        .wallpaper-tab:hover {
+            color: var(--accent-color);
+            background: var(--bg-primary);
+        }
+
+        .wallpaper-tab.active {
+            background: linear-gradient(135deg, var(--accent-color), #a855f7);
+            color: white;
+        }
+
+        .wallpaper-options {
+            padding: 16px;
+        }
+
+        .wallpaper-upload-btn {
+            width: 100%;
+            padding: 14px;
+            background: var(--bg-tertiary);
+            border: 2px dashed var(--accent-color);
+            color: var(--accent-color);
+            border-radius: 16px;
+            font-size: 14px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            margin-bottom: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+        }
+
+        .wallpaper-upload-btn:hover {
+            background: var(--accent-light);
+            transform: scale(1.02);
+        }
+
+        .color-options {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 10px;
+            margin-bottom: 16px;
+        }
+
+        .color-option {
+            aspect-ratio: 1;
+            border-radius: 16px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            border: 2px solid transparent;
+        }
+
+        .color-option:hover {
+            transform: scale(1.05);
+            box-shadow: 0 4px 12px var(--shadow-hover);
+        }
+
+        .color-option.selected {
+            border-color: var(--accent-color);
+            transform: scale(1.05);
+            box-shadow: 0 0 0 2px var(--accent-color);
+        }
+
+        .gradient-options {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 10px;
+            margin-bottom: 16px;
+        }
+
+        .gradient-option {
+            height: 60px;
+            border-radius: 16px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            border: 2px solid transparent;
+        }
+
+        .gradient-option:hover {
+            transform: scale(1.02);
+            box-shadow: 0 4px 12px var(--shadow-hover);
+        }
+
+        .gradient-option.selected {
+            border-color: var(--accent-color);
+            transform: scale(1.02);
+        }
+
+        .blur-toggle {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 12px;
+            background: var(--bg-tertiary);
+            border-radius: 16px;
+            margin-top: 16px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .blur-toggle:hover {
+            background: var(--border-color);
+        }
+
+        .blur-toggle-label {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-weight: 600;
+            color: var(--text-primary);
+        }
+
+        .blur-toggle-switch {
+            width: 50px;
+            height: 26px;
+            background: var(--border-color);
+            border-radius: 30px;
+            position: relative;
+            transition: all 0.3s ease;
+        }
+
+        .blur-toggle-switch.active {
+            background: var(--accent-color);
+        }
+
+        .blur-toggle-switch::after {
+            content: '';
+            width: 22px;
+            height: 22px;
+            background: white;
+            border-radius: 50%;
+            position: absolute;
+            top: 2px;
+            left: 3px;
+            transition: all 0.3s ease;
+        }
+
+        .blur-toggle-switch.active::after {
+            left: 25px;
+        }
+
+        .edit-profile-actions {
+            display: flex;
+            gap: 12px;
+            padding: 16px;
+            border-top: 1px solid var(--border-color);
+        }
+
+        .edit-profile-save-btn {
+            flex: 1;
+            padding: 12px;
+            background: linear-gradient(135deg, var(--accent-color), #a855f7);
+            color: white;
+            border: none;
+            border-radius: 40px;
+            font-size: 15px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .edit-profile-save-btn:hover {
+            transform: scale(1.02);
+        }
+
+        .edit-profile-cancel-btn {
+            flex: 1;
+            padding: 12px;
+            background: var(--bg-tertiary);
+            color: var(--text-primary);
+            border: none;
+            border-radius: 40px;
+            font-size: 15px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        /* Profile Header */
+        .profile-header {
+            background: var(--card-bg);
+            border-radius: 20px;
+            overflow: hidden;
+            margin-bottom: 16px;
+            box-shadow: 0 2px 8px var(--shadow-color);
+            position: relative;
+        }
+
+        .profile-wallpaper {
+            position: relative;
+            height: 160px;
+            overflow: hidden;
+        }
+
+        .profile-wallpaper-video {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            z-index: 0;
+        }
+
+        .profile-wallpaper-video.blur-effect {
+            filter: blur(8px);
+            transform: scale(1.05);
+        }
+
+        .profile-wallpaper-image {
+            width: 100%;
+            height: 100%;
+            background-size: cover;
+            background-position: center;
+        }
+
+        .profile-wallpaper-color,
+        .profile-wallpaper-gradient,
+        .profile-wallpaper-default {
+            width: 100%;
+            height: 100%;
+        }
+
+        .profile-info {
+            padding: 0 16px 16px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+            position: relative;
+            z-index: 2;
+            background: linear-gradient(to bottom, transparent 0%, var(--card-bg) 30%);
+        }
+
+        .profile-avatar-wrapper {
+            position: relative;
+            display: inline-block;
+            margin-top: -45px;
+        }
+
+        .profile-pic-large {
+            width: 90px;
+            height: 90px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 3px solid var(--bg-primary);
+            background: var(--bg-primary);
+            transition: all 0.3s ease;
+        }
+
+        .profile-pic-large:hover {
+            transform: scale(1.02);
+            border-color: var(--accent-color);
+        }
+
+        .profile-name-container {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 5px;
+            margin-top: 8px;
+        }
+
+        .profile-username {
+            font-size: 22px;
+            font-weight: bold;
+            color: var(--text-primary);
+        }
+
+        .profile-bio {
+            color: var(--text-secondary);
+            margin: 8px 0;
+            font-size: 14px;
+        }
+
+        .level-container {
+            background: linear-gradient(135deg, var(--accent-light), var(--bg-tertiary));
+            border-radius: 30px;
+            padding: 10px 16px;
+            margin: 10px 0;
+            width: 100%;
+            max-width: 250px;
+        }
+
+        .level-header {
+            display: flex;
+            justify-content: space-between;
+            font-size: 12px;
+            margin-bottom: 5px;
+            color: var(--text-secondary);
+        }
+
+        .level-bar {
+            height: 8px;
+            background: var(--border-color);
+            border-radius: 4px;
+            overflow: hidden;
+        }
+
+        .level-progress {
+            height: 100%;
+            background: linear-gradient(90deg, var(--accent-color), #a855f7);
+            border-radius: 4px;
+            transition: width 0.5s ease;
+        }
+
+        .profile-stats {
+            display: flex;
+            justify-content: center;
+            gap: 24px;
+            margin: 16px 0;
+        }
+
+        .profile-stats div {
+            text-align: center;
+            cursor: pointer;
+            padding: 5px 10px;
+            border-radius: 20px;
+            transition: all 0.3s ease;
+        }
+
+        .profile-stats div:hover {
+            background: var(--bg-tertiary);
+            transform: scale(1.05);
+        }
+
+        .profile-stats .number {
+            font-size: 20px;
+            font-weight: bold;
+            display: block;
+            color: var(--text-primary);
+        }
+
+        .profile-stats .label {
+            color: var(--text-secondary);
+            font-size: 13px;
+        }
+
+        .badges-container {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 6px;
+            justify-content: center;
+            margin: 10px 0;
+        }
+
+        .custom-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 3px;
+            padding: 2px 8px;
+            border-radius: 20px;
+            font-size: 10px;
+            font-weight: 600;
+            margin-left: 4px;
+        }
+
+        .profile-actions {
+            display: flex;
+            gap: 10px;
+            width: 100%;
+            max-width: 280px;
+        }
+
+        .follow-btn,
+        .edit-profile-btn,
+        .admin-panel-btn {
+            flex: 1;
+            padding: 10px;
+            border: none;
+            border-radius: 30px;
+            font-size: 15px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .follow-btn {
+            background: linear-gradient(135deg, var(--accent-color), #a855f7);
+            color: white;
+        }
+
+        .follow-btn:hover {
+            transform: scale(1.05);
+        }
+
+        .follow-btn.following {
+            background: var(--bg-tertiary);
+            color: var(--text-primary);
+        }
+
+        .edit-profile-btn {
+            background: var(--bg-tertiary);
+            color: var(--text-primary);
+        }
+
+        .edit-profile-btn:hover {
+            background: var(--border-color);
+            transform: scale(1.05);
+        }
+
+        .admin-panel-btn {
+            background: linear-gradient(135deg, #f093fb, #f5576c);
+            color: white !important;
+        }
+
+        .posts-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 3px;
+        }
+
+        .grid-item {
+            aspect-ratio: 1;
+            background: #1a1a1a;
+            overflow: hidden;
+            cursor: pointer;
+            position: relative;
+            transition: all 0.3s ease;
+            border-radius: 8px;
+        }
+
+        .grid-item:hover {
+            transform: scale(1.05);
+            z-index: 2;
+            box-shadow: 0 4px 12px var(--shadow-hover);
+        }
+
+        .grid-item img,
+        .grid-item video {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .grid-item .media-count {
+            position: absolute;
+            top: 5px;
+            right: 5px;
+            background: rgba(0, 0, 0, 0.7);
+            color: white;
+            padding: 3px 8px;
+            border-radius: 20px;
+            font-size: 10px;
+            font-weight: 600;
+            z-index: 2;
+        }
+
+        .grid-item .music-badge {
+            position: absolute;
+            bottom: 5px;
+            right: 5px;
+            background: var(--music-color);
+            color: white;
+            width: 22px;
+            height: 22px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 11px;
+            z-index: 2;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.2);
+        }
+
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0; left: 0;
+            width: 100%; height: 100%;
+            background: var(--modal-overlay);
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+            z-index: 1000;
+        }
+
+        .modal.active {
+            display: flex;
+        }
+
+        .modal-content {
+            background: var(--card-bg);
+            padding: 0;
+            border-radius: 24px;
+            width: 100%;
+            max-width: 550px;
+            max-height: 85vh;
+            overflow-y: auto;
+            animation: slideUp 0.3s ease;
+        }
+
+        .modal-content h3 {
+            margin: 0;
+            font-size: 20px;
+            color: var(--text-primary);
+        }
+
+        /* COMMENTS MODAL */
+        .comments-modal .modal-content {
+            display: flex;
+            flex-direction: column;
+            height: 80vh;
+            max-height: 80vh;
+            padding: 0;
+        }
+
+        .comments-header {
+            padding: 16px;
+            border-bottom: 1px solid var(--border-color);
+            background: var(--card-bg);
+            border-radius: 24px 24px 0 0;
+        }
+
+        .comments-header h3 {
+            margin: 0;
+            font-size: 18px;
+        }
+
+        .comments-container {
+            flex: 1;
+            overflow-y: auto;
+            padding: 16px;
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .comment-item {
+            display: flex;
+            gap: 10px;
+            animation: slideUp 0.3s ease;
+        }
+
+        .comment-item img {
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            object-fit: cover;
+            cursor: pointer;
+            flex-shrink: 0;
+        }
+
+        .comment-bubble {
+            flex: 1;
+            background: var(--bg-tertiary);
+            border-radius: 18px;
+            padding: 10px 14px;
+            max-width: 85%;
+        }
+
+        .comment-username {
+            font-weight: 600;
+            font-size: 13px;
+            color: var(--accent-color);
+            margin-bottom: 4px;
+            display: flex;
+            align-items: center;
+            gap: 4px;
+            cursor: pointer;
+        }
+
+        .comment-text {
+            font-size: 13px;
+            color: var(--text-primary);
+            line-height: 1.4;
+            word-break: break-word;
+        }
+
+        .comment-media.sticker-media {
+            margin-top: 8px;
+            border-radius: 16px;
+            overflow: hidden;
+            display: inline-block;
+            background: transparent;
+        }
+
+        .comment-media.sticker-media img,
+        .comment-media.sticker-media video {
+            width: 120px !important;
+            height: 120px !important;
+            max-width: 120px !important;
+            max-height: 120px !important;
+            min-width: 100px !important;
+            min-height: 100px !important;
+            object-fit: cover !important;
+            border-radius: 16px !important;
+            cursor: pointer;
+            transition: transform 0.2s ease;
+            display: block;
+        }
+
+        .comment-media:not(.sticker-media) img,
+        .comment-media:not(.sticker-media) video {
+            max-width: 200px;
+            max-height: 200px;
+            width: auto;
+            height: auto;
+            border-radius: 12px;
+            cursor: pointer;
+        }
+
+        .comment-time {
+            font-size: 10px;
+            color: var(--text-tertiary);
+            margin-top: 4px;
+        }
+
+        .add-comment {
+            padding: 16px;
+            border-top: 1px solid var(--border-color);
+            background: var(--card-bg);
+            border-radius: 0 0 24px 24px;
+        }
+
+        .comment-input-wrapper {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 10px;
+        }
+
+        .comment-input-wrapper input {
+            flex: 1;
+            padding: 12px 16px;
+            border: 1px solid var(--input-border);
+            border-radius: 30px;
+            font-size: 14px;
+            background: var(--input-bg);
+            color: var(--text-primary);
+        }
+
+        .comment-input-wrapper button {
+            padding: 12px 24px;
+            background: linear-gradient(135deg, var(--accent-color), #a855f7);
+            color: white;
+            border: none;
+            border-radius: 30px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .comment-input-wrapper button:hover {
+            transform: scale(1.02);
+        }
+
+        .comment-media-tools {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            flex-wrap: wrap;
+            margin-top: 10px;
+        }
+
+        .sticker-btn {
+            background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%) !important;
+            color: white !important;
+            border: none !important;
+            padding: 10px 20px !important;
+            border-radius: 40px !important;
+            font-size: 13px !important;
+            font-weight: 600 !important;
+            cursor: pointer !important;
+            display: inline-flex !important;
+            align-items: center !important;
+            gap: 8px !important;
+            transition: all 0.3s ease !important;
+            box-shadow: 0 2px 8px rgba(245, 87, 108, 0.3) !important;
+        }
+
+        .sticker-btn:hover {
+            transform: scale(1.05) !important;
+            box-shadow: 0 4px 12px rgba(245, 87, 108, 0.4) !important;
+        }
+
+        .sticker-btn:active {
+            transform: scale(0.98) !important;
+        }
+
+        .sticker-btn::before {
+            content: "🎨";
+            font-size: 14px;
+        }
+
+        .comment-media-preview-wrapper {
+            display: inline-block;
+            position: relative;
+            margin-top: 8px;
+        }
+
+        .sticker-preview {
+            width: 80px !important;
+            height: 80px !important;
+            object-fit: cover !important;
+            border-radius: 16px !important;
+            border: 3px solid var(--accent-color);
+            box-shadow: 0 2px 8px var(--shadow-color);
+        }
+
+        .remove-sticker-btn {
+            position: absolute;
+            top: -8px;
+            right: -8px;
+            background: var(--danger-color);
+            color: white;
+            border: none;
+            width: 24px;
+            height: 24px;
+            border-radius: 50%;
+            font-size: 14px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.3s ease;
+            z-index: 10;
+        }
+
+        .remove-sticker-btn:hover {
+            background: var(--danger-hover);
+            transform: scale(1.1) rotate(90deg);
+        }
+
+        /* POST DETAIL MODAL */
+        .post-detail-modal .modal-content {
+            max-width: 500px;
+            padding: 0;
+            overflow: hidden;
+        }
+
+        .post-detail-header {
+            padding: 16px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .post-detail-header img {
+            width: 44px;
+            height: 44px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 2px solid var(--accent-color);
+            cursor: pointer;
+        }
+
+        .post-detail-header-info {
+            flex: 1;
+        }
+
+        .post-detail-username {
+            font-weight: 600;
+            font-size: 16px;
+            color: var(--text-primary);
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+            flex-wrap: wrap;
+        }
+
+        .post-detail-time {
+            font-size: 12px;
+            color: var(--text-tertiary);
+        }
+
+        .post-detail-media-container {
+            width: 100%;
+            background: #000;
+            display: flex;
+            overflow-x: auto;
+            scroll-snap-type: x mandatory;
+            -webkit-overflow-scrolling: touch;
+        }
+
+        .post-detail-media-item {
+            flex: 0 0 100%;
+            scroll-snap-align: start;
+            position: relative;
+        }
+
+        .post-detail-media {
+            width: 100%;
+            max-height: 400px;
+            object-fit: contain;
+            background: #000;
+        }
+
+        .post-detail-caption {
+            padding: 16px;
+            font-size: 14px;
+            color: var(--text-primary);
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .post-detail-actions {
+            padding: 16px;
+            display: flex;
+            gap: 20px;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .post-detail-actions button {
+            background: none;
+            border: none;
+            font-size: 16px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            cursor: pointer;
+            color: var(--text-secondary);
+            padding: 5px 10px;
+            border-radius: 20px;
+            transition: all 0.3s ease;
+        }
+
+        .post-detail-actions button:hover {
+            background: var(--bg-tertiary);
+            transform: scale(1.05);
+        }
+
+        .post-detail-actions button.liked {
+            color: var(--like-color);
+        }
+
+        .post-detail-stats {
+            padding: 0 16px 16px;
+            font-size: 14px;
+            color: var(--text-primary);
+        }
+
+        .post-detail-stats span {
+            font-weight: 600;
+        }
+
+        .post-detail-comments {
+            max-height: 250px;
+            overflow-y: auto;
+            padding: 16px;
+            border-top: 1px solid var(--border-color);
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .post-detail-comment {
+            display: flex;
+            gap: 10px;
+        }
+
+        .post-detail-comment img {
+            width: 32px;
+            height: 32px;
+            border-radius: 50%;
+            object-fit: cover;
+            cursor: pointer;
+        }
+
+        .post-detail-comment-content {
+            flex: 1;
+            background: var(--bg-tertiary);
+            border-radius: 16px;
+            padding: 8px 12px;
+        }
+
+        .post-detail-comment-username {
+            font-weight: 600;
+            font-size: 12px;
+            color: var(--accent-color);
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 3px;
+        }
+
+        .post-detail-comment-text {
+            font-size: 12px;
+            color: var(--text-primary);
+            margin-top: 2px;
+        }
+
+        .post-detail-add-comment {
+            display: flex;
+            gap: 10px;
+            padding: 16px;
+            border-top: 1px solid var(--border-color);
+        }
+
+        .post-detail-add-comment input {
+            flex: 1;
+            padding: 10px 16px;
+            border: 1px solid var(--input-border);
+            border-radius: 30px;
+            background: var(--input-bg);
+            color: var(--text-primary);
+        }
+
+        .post-detail-add-comment button {
+            padding: 10px 20px;
+            background: linear-gradient(135deg, var(--accent-color), #a855f7);
+            color: white;
+            border: none;
+            border-radius: 30px;
+            font-weight: 600;
+            cursor: pointer;
+        }
+
+        .post-detail-close {
+            position: absolute;
+            top: 10px;
+            right: 10px;
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            background: rgba(0, 0, 0, 0.5);
+            color: white;
+            border: none;
+            font-size: 20px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 10;
+            transition: all 0.3s ease;
+        }
+
+        .post-detail-close:hover {
+            background: rgba(0, 0, 0, 0.7);
+            transform: scale(1.1);
+        }
+
+        /* EXPLORE */
+        .explore-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 3px;
+        }
+
+        .explore-item {
+            aspect-ratio: 1;
+            background: #1a1a1a;
+            overflow: hidden;
+            cursor: pointer;
+            position: relative;
+            border-radius: 12px;
+            transition: all 0.3s ease;
+        }
+
+        .explore-item:hover {
+            transform: scale(1.05);
+            z-index: 2;
+            box-shadow: 0 4px 12px var(--shadow-hover);
+        }
+
+        .explore-item img,
+        .explore-item video {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .explore-item .media-count {
+            position: absolute;
+            top: 5px;
+            right: 5px;
+            background: rgba(0, 0, 0, 0.7);
+            color: white;
+            padding: 3px 8px;
+            border-radius: 20px;
+            font-size: 11px;
+            font-weight: 600;
+            z-index: 2;
+        }
+
+        .explore-item .music-badge {
+            position: absolute;
+            bottom: 5px;
+            right: 5px;
+            background: var(--music-color);
+            color: white;
+            width: 22px;
+            height: 22px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 11px;
+            z-index: 2;
+        }
+
+        .search-container {
+            background: var(--card-bg);
+            border-radius: 20px;
+            padding: 16px;
+            margin-bottom: 16px;
+            box-shadow: 0 2px 8px var(--shadow-color);
+        }
+
+        .search-input {
+            width: 100%;
+            padding: 14px 18px;
+            border: 2px solid var(--input-border);
+            border-radius: 40px;
+            background: var(--input-bg);
+            color: var(--text-primary);
+            transition: all 0.3s ease;
+        }
+
+        .search-input:focus {
+            outline: none;
+            border-color: var(--accent-color);
+            box-shadow: 0 0 0 3px var(--accent-light);
+        }
+
+        /* Search Results Styles */
+        .search-results {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            margin-top: 16px;
+        }
+
+        .search-results h4 {
+            color: var(--text-primary);
+            font-size: 16px;
+            margin-bottom: 4px;
+            padding-bottom: 8px;
+            border-bottom: 2px solid var(--accent-color);
+        }
+
+        .search-item {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 12px;
+            background: var(--card-bg);
+            border-radius: 16px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 1px 3px var(--shadow-color);
+        }
+
+        .search-item:hover {
+            background: var(--bg-tertiary);
+            transform: translateX(5px);
+            box-shadow: 0 4px 12px var(--shadow-hover);
+        }
+
+        .search-item img {
+            width: 48px !important;
+            height: 48px !important;
+            min-width: 48px !important;
+            max-width: 48px !important;
+            border-radius: 50% !important;
+            object-fit: cover !important;
+            border: 2px solid var(--accent-color);
+        }
+
+        .search-item > div {
+            flex: 1;
+        }
+
+        .search-item strong {
+            font-size: 15px;
+            color: var(--text-primary);
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            flex-wrap: wrap;
+        }
+
+        .search-item .verified-badge {
+            display: inline-flex !important;
+            width: 18px !important;
+            height: 18px !important;
+            font-size: 10px !important;
+            margin-left: 0 !important;
+        }
+
+        .empty-state {
+            text-align: center;
+            padding: 40px 20px;
+            color: var(--text-secondary);
+        }
+
+        .empty-state-icon {
+            font-size: 48px;
+            margin-bottom: 15px;
+            opacity: 0.5;
+        }
+
+        .empty-state-title {
+            font-size: 18px;
+            font-weight: 600;
+            margin-bottom: 8px;
+            color: var(--text-primary);
+        }
+
+        .loading-spinner {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 30px;
+            color: var(--text-secondary);
+            gap: 10px;
+        }
+
+        .loading-spinner::after {
+            content: '';
+            width: 20px;
+            height: 20px;
+            border: 2px solid var(--border-color);
+            border-top-color: var(--accent-color);
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+        }
+
+        .level-up-notification {
+            position: fixed;
+            bottom: 80px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: linear-gradient(135deg, #FFD700, #FFA500);
+            color: white;
+            padding: 12px 24px;
+            border-radius: 50px;
+            font-weight: bold;
+            z-index: 1000;
+            animation: slideUp 0.3s ease, pulse 0.5s ease;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.3);
+        }
+
+        /* LEADERBOARD STYLES */
+        .leaderboard-container {
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .leaderboard-tabs {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 20px;
+            background: var(--card-bg);
+            padding: 6px;
+            border-radius: 50px;
+            box-shadow: 0 2px 8px var(--shadow-color);
+        }
+
+        .leaderboard-tab {
+            flex: 1;
+            padding: 12px;
+            border: none;
+            background: transparent;
+            color: var(--text-secondary);
+            border-radius: 40px;
+            font-size: 14px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+        }
+
+        .leaderboard-tab:hover {
+            color: var(--accent-color);
+        }
+
+        .leaderboard-tab.active {
+            background: linear-gradient(135deg, var(--accent-color), #a855f7);
+            color: white;
+            box-shadow: 0 2px 8px rgba(102, 126, 234, 0.3);
+        }
+
+        .leaderboard-stats-card {
+            background: linear-gradient(135deg, var(--card-bg), var(--bg-tertiary));
+            border-radius: 20px;
+            padding: 20px;
+            margin-bottom: 20px;
+            text-align: center;
+            border: 1px solid var(--border-color);
+        }
+
+        .leaderboard-stats-card .rank-number {
+            font-size: 48px;
+            font-weight: bold;
+            background: linear-gradient(135deg, #FFD700, #FFA500);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .leaderboard-stats-card .rank-label {
+            font-size: 14px;
+            color: var(--text-secondary);
+            margin-top: 5px;
+        }
+
+        .leaderboard-stats-card .level-info {
+            margin-top: 15px;
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+        }
+
+        .leaderboard-stats-card .level-info div {
+            text-align: center;
+        }
+
+        .leaderboard-stats-card .level-info .value {
+            font-size: 20px;
+            font-weight: bold;
+            color: var(--accent-color);
+        }
+
+        .leaderboard-list {
+            background: var(--card-bg);
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 2px 8px var(--shadow-color);
+        }
+
+        .leaderboard-header {
+            display: flex;
+            align-items: center;
+            padding: 15px;
+            background: var(--bg-tertiary);
+            border-bottom: 1px solid var(--border-color);
+            font-weight: 600;
+            color: var(--text-secondary);
+            font-size: 13px;
+        }
+
+        .leaderboard-header .rank-col { width: 60px; }
+        .leaderboard-header .user-col { flex: 1; }
+        .leaderboard-header .level-col { width: 80px; text-align: center; }
+        .leaderboard-header .xp-col { width: 80px; text-align: center; }
+        .leaderboard-header .posts-col { width: 70px; text-align: center; }
+
+        .leaderboard-item {
+            display: flex;
+            align-items: center;
+            padding: 12px 15px;
+            border-bottom: 1px solid var(--border-color);
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+
+        .leaderboard-item:hover {
+            background: var(--bg-tertiary);
+            transform: translateX(5px);
+        }
+
+        .leaderboard-item.current-user {
+            background: var(--accent-light);
+            border-left: 3px solid var(--accent-color);
+        }
+
+        .leaderboard-rank {
+            width: 60px;
+            font-weight: bold;
+            font-size: 18px;
+        }
+
+        .rank-medal-1 { color: #FFD700; text-shadow: 0 0 2px rgba(0,0,0,0.3); }
+        .rank-medal-2 { color: #C0C0C0; }
+        .rank-medal-3 { color: #CD7F32; }
+
+        .leaderboard-user {
+            flex: 1;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .leaderboard-user img {
+            width: 44px;
+            height: 44px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 2px solid var(--accent-color);
+        }
+
+        .leaderboard-user-info {
+            flex: 1;
+        }
+
+        .leaderboard-username {
+            font-weight: 600;
+            color: var(--text-primary);
+            display: flex;
+            align-items: center;
+            gap: 5px;
+            flex-wrap: wrap;
+        }
+
+        .leaderboard-level {
+            width: 80px;
+            text-align: center;
+            font-weight: 600;
+            color: var(--accent-color);
+        }
+
+        .leaderboard-xp {
+            width: 80px;
+            text-align: center;
+            font-size: 13px;
+            color: var(--text-secondary);
+        }
+
+        .leaderboard-posts {
+            width: 70px;
+            text-align: center;
+            font-size: 13px;
+            color: var(--text-secondary);
+        }
+
+        .empty-leaderboard {
+            text-align: center;
+            padding: 40px;
+            color: var(--text-tertiary);
+        }
+
+        .developer-badge-small {
+            background: linear-gradient(135deg, #f5576c, #f093fb);
+            color: white;
+            padding: 2px 8px;
+            border-radius: 20px;
+            font-size: 10px;
+            font-weight: 600;
+            margin-left: 5px;
+        }
+
+        @media (max-width: 480px) {
+            .leaderboard-header .xp-col,
+            .leaderboard-header .posts-col,
+            .leaderboard-xp,
+            .leaderboard-posts {
+                display: none;
+            }
+        }
+
+        /* ADMIN PANEL STYLES */
+        .admin-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 20px;
+            padding: 20px 20px 0 20px;
+        }
+        .admin-header h3 { font-size: 24px; color: var(--text-primary); display: flex; align-items: center; gap: 8px; margin: 0; }
+        .admin-badge-large { background: linear-gradient(135deg, #f093fb, #f5576c); color: white; padding: 6px 14px; border-radius: 30px; font-size: 12px; font-weight: 600; }
+        .admin-stats-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px; margin-bottom: 24px; padding: 0 20px; }
+        .admin-stat-card { background: linear-gradient(135deg, var(--card-bg), var(--bg-tertiary)); padding: 18px 16px; border-radius: 20px; border: 1px solid var(--border-color); transition: all 0.3s ease; position: relative; overflow: hidden; }
+        .admin-stat-card::before { content: ''; position: absolute; top: 0; left: 0; right: 0; height: 4px; background: linear-gradient(90deg, var(--accent-color), #a855f7); }
+        .admin-stat-card:hover { transform: translateY(-3px); box-shadow: 0 8px 20px var(--shadow-hover); }
+        .admin-stat-icon { font-size: 28px; margin-bottom: 10px; }
+        .admin-stat-number { font-size: 32px; font-weight: bold; color: var(--text-primary); }
+        .admin-stat-label { font-size: 13px; color: var(--text-secondary); margin-top: 6px; }
+        .admin-stat-trend { font-size: 11px; padding: 3px 8px; border-radius: 20px; display: inline-block; margin-top: 8px; }
+        .admin-stat-trend.up { background: rgba(39, 174, 96, 0.1); color: var(--success-color); }
+        .admin-breakdown-card { background: var(--card-bg); padding: 18px; border-radius: 20px; border: 1px solid var(--border-color); margin: 0 20px 20px 20px; }
+        .admin-breakdown-title { font-size: 16px; font-weight: 600; color: var(--text-primary); margin-bottom: 15px; display: flex; align-items: center; gap: 8px; }
+        .admin-breakdown-item { display: flex; align-items: center; justify-content: space-between; padding: 10px 0; border-bottom: 1px solid var(--border-color); }
+        .admin-breakdown-item:last-child { border-bottom: none; }
+        .admin-breakdown-value { font-weight: 600; color: var(--text-primary); background: var(--bg-tertiary); padding: 4px 12px; border-radius: 30px; font-size: 13px; }
+        .admin-breakdown-bar { height: 8px; background: var(--bg-tertiary); border-radius: 4px; margin: 8px 0; overflow: hidden; }
+        .admin-breakdown-bar-fill { height: 100%; background: linear-gradient(90deg, var(--accent-color), #a855f7); border-radius: 4px; transition: width 0.3s ease; }
+        .admin-section { display: none; }
+        .admin-section.active { display: block; }
+        .admin-tabs { display: flex; gap: 8px; margin: 0 20px 20px 20px; background: var(--bg-tertiary); padding: 6px; border-radius: 50px; }
+        .admin-tab { flex: 1; padding: 10px 16px; border: none; background: transparent; color: var(--text-secondary); border-radius: 40px; font-size: 14px; font-weight: 600; cursor: pointer; transition: all 0.3s ease; display: flex; align-items: center; justify-content: center; gap: 6px; }
+        .admin-tab:hover { color: var(--accent-color); }
+        .admin-tab.active { background: linear-gradient(135deg, var(--accent-color), #a855f7); color: white; box-shadow: 0 2px 8px rgba(102, 126, 234, 0.3); }
+        .admin-users-table { width: 100%; border-collapse: collapse; padding: 0 20px; }
+        .admin-users-table th { text-align: left; padding: 12px 8px; color: var(--text-secondary); font-weight: 600; font-size: 12px; border-bottom: 2px solid var(--border-color); }
+        .admin-users-table td { padding: 12px 8px; border-bottom: 1px solid var(--border-color); color: var(--text-primary); font-size: 13px; }
+        .admin-users-table tr:hover { background: var(--bg-tertiary); }
+        .admin-user-cell { display: flex; align-items: center; gap: 10px; }
+        .admin-user-cell img { width: 36px; height: 36px; border-radius: 50%; object-fit: cover; border: 2px solid var(--accent-color); }
+        .admin-action-btn { padding: 6px 12px; border: none; border-radius: 30px; font-size: 11px; font-weight: 600; cursor: pointer; transition: all 0.3s ease; margin: 2px; }
+        .admin-action-btn.verify { background: rgba(29, 161, 242, 0.1); color: var(--verified-bg); border: 1px solid var(--verified-bg); }
+        .admin-action-btn.verify:hover { background: var(--verified-bg); color: white; transform: scale(1.05); }
+        .admin-action-btn.make-admin { background: rgba(231, 76, 60, 0.1); color: var(--danger-color); border: 1px solid var(--danger-color); }
+        .admin-action-btn.make-admin:hover { background: var(--danger-color); color: white; transform: scale(1.05); }
+        .admin-action-btn.badge { background: linear-gradient(135deg, #a855f7, #d946ef); color: white; border: none; }
+        .admin-action-btn.badge:hover { transform: scale(1.05); box-shadow: 0 2px 8px rgba(168, 85, 247, 0.4); }
+        .admin-posts-list { max-height: 400px; overflow-y: auto; padding: 0 20px; }
+        .admin-post-item { display: flex; align-items: center; gap: 12px; padding: 12px; border-bottom: 1px solid var(--border-color); transition: all 0.3s ease; border-radius: 12px; }
+        .admin-post-item:hover { background: var(--bg-tertiary); transform: translateX(5px); }
+        .admin-post-thumbnail { width: 50px; height: 50px; border-radius: 12px; overflow: hidden; background: #1a1a1a; }
+        .admin-post-thumbnail img, .admin-post-thumbnail video { width: 100%; height: 100%; object-fit: cover; }
+        .admin-post-info { flex: 1; }
+        .admin-post-info strong { color: var(--text-primary); }
+        .admin-delete-post-btn { background: var(--danger-color); color: white; border: none; width: 32px; height: 32px; border-radius: 50%; cursor: pointer; transition: all 0.3s ease; }
+        .admin-delete-post-btn:hover { background: var(--danger-hover); transform: scale(1.1) rotate(90deg); }
+        .badges-admin-header { display: flex; justify-content: space-between; align-items: center; margin: 0 20px 20px 20px; }
+        .badges-admin-header h4 { font-size: 18px; color: var(--text-primary); margin: 0; }
+        .create-badge-btn { background: linear-gradient(135deg, var(--success-color), #2ecc71); color: white; border: none; padding: 10px 18px; border-radius: 30px; font-size: 13px; font-weight: 600; cursor: pointer; transition: all 0.3s ease; display: flex; align-items: center; gap: 6px; }
+        .create-badge-btn:hover { transform: scale(1.05); box-shadow: 0 4px 12px rgba(46, 204, 113, 0.4); }
+        .badges-list { display: flex; flex-direction: column; gap: 12px; max-height: 400px; overflow-y: auto; padding: 0 20px; }
+        .badge-card { background: var(--card-bg); border-radius: 16px; padding: 14px; border: 1px solid var(--border-color); transition: all 0.3s ease; display: flex; align-items: center; justify-content: space-between; }
+        .badge-card:hover { transform: translateX(5px); box-shadow: 0 4px 12px var(--shadow-hover); }
+        .badge-info { display: flex; align-items: center; gap: 12px; flex: 1; }
+        .badge-icon { width: 48px; height: 48px; border-radius: 30px; display: flex; align-items: center; justify-content: center; font-size: 24px; background: var(--bg-tertiary); }
+        .badge-details h5 { font-size: 15px; color: var(--text-primary); margin-bottom: 4px; }
+        .badge-details p { font-size: 11px; color: var(--text-secondary); }
+        .badge-user { font-size: 12px; color: var(--accent-color); font-weight: 600; }
+        .badge-actions { display: flex; gap: 8px; }
+        .badge-delete-btn { background: var(--danger-color); color: white; border: none; width: 32px; height: 32px; border-radius: 50%; cursor: pointer; transition: all 0.3s ease; display: flex; align-items: center; justify-content: center; }
+        .badge-delete-btn:hover { background: var(--danger-hover); transform: scale(1.1) rotate(90deg); }
+        .assign-badge-modal .modal-content { max-width: 480px; padding: 20px; }
+        .form-group { margin-bottom: 20px; }
+        .form-group label { display: block; font-weight: 600; font-size: 14px; color: var(--text-primary); margin-bottom: 8px; }
+        .form-group input, .form-group select { width: 100%; padding: 12px 16px; border: 2px solid var(--input-border); border-radius: 16px; font-size: 14px; background: var(--input-bg); color: var(--text-primary); transition: all 0.3s ease; }
+        .form-group input:focus, .form-group select:focus { outline: none; border-color: var(--accent-color); box-shadow: 0 0 0 3px var(--accent-light); }
+        .badge-preview { background: var(--bg-tertiary); padding: 15px; border-radius: 16px; text-align: center; margin-top: 15px; }
+        .badge-preview-label { font-size: 12px; color: var(--text-secondary); margin-bottom: 10px; }
+        .preview-badge { display: inline-flex; align-items: center; gap: 8px; padding: 8px 16px; border-radius: 40px; font-size: 14px; font-weight: 600; }
+        .modal-actions { display: flex; gap: 12px; margin-top: 20px; }
+        .modal-actions button { flex: 1; padding: 12px; border: none; border-radius: 40px; font-size: 15px; font-weight: 600; cursor: pointer; transition: all 0.3s ease; }
+        .modal-actions .save { background: linear-gradient(135deg, var(--accent-color), #a855f7); color: white; }
+        .modal-actions .save:hover { transform: scale(1.02); }
+        .modal-actions .cancel { background: var(--bg-tertiary); color: var(--text-primary); }
+        .modal-actions .cancel:hover { background: var(--border-color); transform: scale(1.02); }
+
+        @media (min-width: 769px) {
+            #app {
+                max-width: 480px;
+                margin: 0 auto;
+                height: 95vh;
+                border-radius: 30px;
+                box-shadow: 0 10px 30px var(--shadow-hover);
+                overflow: hidden;
+            }
+        }
+
+        ::-webkit-scrollbar {
+            width: 6px;
+        }
+        ::-webkit-scrollbar-track {
+            background: var(--bg-tertiary);
+            border-radius: 10px;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: var(--accent-color);
+            border-radius: 10px;
+        }
+    </style>
+</head>
+<body>
+    <div id="app">
+        <div class="loading-overlay" id="loadingOverlay">
+            <div class="loading-spinner-large"></div>
+        </div>
+
+        <header>
+            <div class="logo">✨ Mio Media</div>
+            <div class="user-info" id="userInfo" style="display: none;">
+                <img id="headerProfilePic" class="profile-pic-small" src="" alt="Profile">
+                <div class="header-actions">
+                    <button class="theme-toggle" id="themeToggle" onclick="toggleTheme()">🌓</button>
+                    <button id="logoutBtn">Logout</button>
+                </div>
+            </div>
+        </header>
+
+        <main id="main"></main>
+
+        <nav class="bottom-nav" id="bottomNav" style="display: none;">
+            <button data-view="feed" class="active">🏠</button>
+            <button data-view="explore">🔍</button>
+            <button data-view="leaderboard">🏆</button>
+            <button data-view="upload">➕</button>
+            <button data-view="profile">👤</button>
+        </nav>
+    </div>
+
+    <!-- Modal Edit Profil dengan Wallpaper Settings -->
+    <div class="modal" id="editProfileModal">
+        <div class="modal-content">
+            <div style="padding: 20px; border-bottom: 1px solid var(--border-color);">
+                <h3>✏️ Edit Profil</h3>
+            </div>
+            <div style="padding: 20px;">
+                <!-- Avatar Section -->
+                <div class="edit-profile-avatar-section" style="margin-top: 0;">
+                    <img class="edit-profile-avatar-preview" id="editAvatarPreview" src="" alt="Avatar">
+                    <button class="edit-profile-avatar-upload" onclick="document.getElementById('editProfilePicInput').click()">📷</button>
+                    <input type="file" id="editProfilePicInput" accept="image/*" style="display: none;">
+                </div>
+                
+                <!-- Bio Section -->
+                <div class="edit-profile-field" style="margin-top: 20px;">
+                    <label>Bio</label>
+                    <textarea id="editBio" rows="3" placeholder="Tulis bio..."></textarea>
+                    <div class="edit-profile-bio-count"><span id="bioCount">0</span>/150</div>
+                </div>
+                
+                <!-- Wallpaper Settings -->
+                <div class="wallpaper-settings-container">
+                    <div class="wallpaper-header">
+                        <label>🎨 Pengaturan Wallpaper</label>
+                    </div>
+                    
+                    <div class="wallpaper-preview-area" id="wallpaperPreviewArea">
+                        <div class="wallpaper-preview-overlay" id="wallpaperPreviewOverlay">
+                            <span class="wallpaper-preview-text">Preview Wallpaper</span>
+                        </div>
+                    </div>
+                    
+                    <div class="wallpaper-tabs">
+                        <button class="wallpaper-tab active" data-wallpaper-tab="image">🖼️ Gambar/Video</button>
+                        <button class="wallpaper-tab" data-wallpaper-tab="color">🎨 Warna</button>
+                        <button class="wallpaper-tab" data-wallpaper-tab="gradient">🌈 Gradien</button>
+                    </div>
+                    
+                    <div class="wallpaper-options">
+                        <!-- Media Tab (Gambar/Video) -->
+                        <div id="wallpaperMediaTab">
+                            <button class="wallpaper-upload-btn" onclick="document.getElementById('editWallpaperInput').click()">
+                                📤 Upload Gambar atau Video
+                            </button>
+                            <input type="file" id="editWallpaperInput" accept="image/*,video/*" style="display: none;">
+                            <div id="wallpaperMediaPreview" style="margin-top: 12px; display: none;">
+                                <div style="font-size: 12px; color: var(--text-secondary); margin-bottom: 8px;">Preview:</div>
+                                <img id="wallpaperMediaPreviewImg" style="width: 100%; max-height: 150px; object-fit: cover; border-radius: 12px;">
+                                <video id="wallpaperMediaPreviewVideo" style="width: 100%; max-height: 150px; object-fit: cover; border-radius: 12px;" controls muted></video>
+                            </div>
+                        </div>
+                        
+                        <!-- Color Tab -->
+                        <div id="wallpaperColorTab" style="display: none;">
+                            <div class="color-options" id="colorOptions">
+                                <div class="color-option" style="background: #667eea;" data-color="#667eea"></div>
+                                <div class="color-option" style="background: #f093fb;" data-color="#f093fb"></div>
+                                <div class="color-option" style="background: #4facfe;" data-color="#4facfe"></div>
+                                <div class="color-option" style="background: #43e97b;" data-color="#43e97b"></div>
+                                <div class="color-option" style="background: #fa709a;" data-color="#fa709a"></div>
+                                <div class="color-option" style="background: #a18cd1;" data-color="#a18cd1"></div>
+                                <div class="color-option" style="background: #ff9a9e;" data-color="#ff9a9e"></div>
+                                <div class="color-option" style="background: #ffecd2;" data-color="#ffecd2"></div>
+                            </div>
+                            <div class="form-group">
+                                <label>Custom Warna</label>
+                                <input type="color" id="customColorPicker" value="#667eea">
+                            </div>
+                        </div>
+                        
+                        <!-- Gradient Tab -->
+                        <div id="wallpaperGradientTab" style="display: none;">
+                            <div class="gradient-options" id="gradientOptions">
+                                <div class="gradient-option" style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);" data-gradient="linear-gradient(135deg, #667eea 0%, #764ba2 100%)"></div>
+                                <div class="gradient-option" style="background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);" data-gradient="linear-gradient(135deg, #f093fb 0%, #f5576c 100%)"></div>
+                                <div class="gradient-option" style="background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);" data-gradient="linear-gradient(135deg, #4facfe 0%, #00f2fe 100%)"></div>
+                                <div class="gradient-option" style="background: linear-gradient(135deg, #43e97b 0%, #38f9d7 100%);" data-gradient="linear-gradient(135deg, #43e97b 0%, #38f9d7 100%)"></div>
+                                <div class="gradient-option" style="background: linear-gradient(135deg, #fa709a 0%, #fee140 100%);" data-gradient="linear-gradient(135deg, #fa709a 0%, #fee140 100%)"></div>
+                                <div class="gradient-option" style="background: linear-gradient(135deg, #a18cd1 0%, #fbc2eb 100%);" data-gradient="linear-gradient(135deg, #a18cd1 0%, #fbc2eb 100%)"></div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Blur Effect Toggle -->
+                    <div class="blur-toggle" id="blurToggle">
+                        <div class="blur-toggle-label">
+                            <span>✨</span>
+                            <span>Efek Ngabelur (Blur)</span>
+                        </div>
+                        <div class="blur-toggle-switch" id="blurToggleSwitch"></div>
+                    </div>
+                </div>
+            </div>
+            <div class="edit-profile-actions">
+                <button class="edit-profile-save-btn" id="saveProfileBtn">Simpan Perubahan</button>
+                <button class="edit-profile-cancel-btn" id="cancelEditBtn">Batal</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal Komentar -->
+    <div class="modal comments-modal" id="commentsModal">
+        <div class="modal-content">
+            <div class="comments-header">
+                <h3>💬 Komentar</h3>
+            </div>
+            <div class="comments-container" id="commentsContainer"></div>
+            <div class="add-comment">
+                <div class="comment-input-wrapper">
+                    <input type="text" id="commentInput" placeholder="Tulis komentar...">
+                    <button id="submitComment">Kirim</button>
+                </div>
+                <div class="comment-media-tools">
+                    <input type="file" id="commentMediaInput" accept="image/*,video/*" style="display: none;">
+                    <button class="sticker-btn" onclick="document.getElementById('commentMediaInput').click()">Stiker</button>
+                    <div id="commentMediaPreview" style="display: none; position: relative;" class="comment-media-preview-wrapper">
+                        <img id="commentMediaPreviewImg" class="sticker-preview" style="display: none;">
+                        <video id="commentMediaPreviewVideo" class="sticker-preview" style="display: none;" controls></video>
+                        <button class="remove-sticker-btn" onclick="removeCommentMedia()">×</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal Developer Panel -->
+    <div class="modal" id="adminModal">
+        <div class="modal-content">
+            <div class="admin-header">
+                <h3>👑 Developer Panel</h3>
+                <span class="admin-badge-large">Developer</span>
+            </div>
+            <div class="admin-tabs">
+                <button class="admin-tab active" data-admin-tab="stats">📊 Dashboard</button>
+                <button class="admin-tab" data-admin-tab="users">👥 Users</button>
+                <button class="admin-tab" data-admin-tab="posts">📷 Posts</button>
+                <button class="admin-tab" data-admin-tab="badges">🏷️ Badges</button>
+            </div>
+            <div id="adminStats" class="admin-section active"><div class="loading-spinner">Loading dashboard...</div></div>
+            <div id="adminUsers" class="admin-section"><div class="loading-spinner">Loading users...</div></div>
+            <div id="adminPosts" class="admin-section"><div class="loading-spinner">Loading posts...</div></div>
+            <div id="adminBadges" class="admin-section"><div class="loading-spinner">Loading badges...</div></div>
+            <div class="modal-actions" style="margin: 20px;">
+                <button class="cancel" id="closeAdminPanelBtn">Tutup Panel</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal Assign Badge -->
+    <div class="modal assign-badge-modal" id="assignBadgeModal">
+        <div class="modal-content">
+            <h3>🎖️ Assign Badge/Gelar</h3>
+            <div class="form-group">
+                <label>User ID</label>
+                <input type="text" id="assignBadgeUserId" placeholder="Masukkan User ID">
+            </div>
+            <div class="form-group">
+                <label>Nama Badge</label>
+                <input type="text" id="assignBadgeName" placeholder="Contoh: Top Creator, Legend, Master">
+            </div>
+            <div class="form-group">
+                <label>Icon Badge (emoji)</label>
+                <input type="text" id="assignBadgeIcon" placeholder="🎖️" value="🏷️">
+            </div>
+            <div class="form-group">
+                <label>Warna Badge</label>
+                <select id="assignBadgeColor">
+                    <option value="#667eea">💜 Ungu</option>
+                    <option value="#FFD700">⭐ Emas</option>
+                    <option value="#C0C0C0">🥈 Perak</option>
+                    <option value="#CD7F32">🥉 Perunggu</option>
+                    <option value="#FF4444">❤️ Merah</option>
+                    <option value="#50C878">💚 Hijau</option>
+                    <option value="#0F52BA">💙 Biru</option>
+                    <option value="#FF8C00">🧡 Oranye</option>
+                    <option value="#D946EF">💜 Pink</option>
+                </select>
+            </div>
+            <div class="badge-preview">
+                <div class="badge-preview-label">Preview Badge:</div>
+                <span class="preview-badge" id="badgePreview" style="background: #667eea20; color: #667eea; border: 1px solid #667eea;">🏷️ Nama Badge</span>
+            </div>
+            <div class="modal-actions">
+                <button class="save" id="confirmAssignBadge">✨ Assign Badge</button>
+                <button class="cancel" onclick="document.getElementById('assignBadgeModal').classList.remove('active')">Batal</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal Detail Postingan -->
+    <div class="modal post-detail-modal" id="postDetailModal">
+        <div class="modal-content">
+            <button class="post-detail-close" onclick="document.getElementById('postDetailModal').classList.remove('active')">×</button>
+            <div id="postDetailContent"></div>
+        </div>
+    </div>
+
+    <script>
+        let currentUser = null;
+        let currentView = 'feed';
+        let currentProfileUserId = null;
+        let currentPost = null;
+        let commentsPostId = null;
+        let commentMediaFile = null;
+        let selectedFiles = [];
+        let selectedMusic = null;
+        
+        // Wallpaper variables
+        let currentWallpaperType = 'image';
+        let currentWallpaperValue = '';
+        let currentWallpaperBlur = false;
+        let tempWallpaperFile = null;
+        let tempWallpaperPreview = null;
+
+        const loadingOverlay = document.getElementById('loadingOverlay');
+        let loadingTimeout = null;
+
+        function showLoading() {
+            if (loadingTimeout) clearTimeout(loadingTimeout);
+            loadingOverlay.classList.add('active');
+        }
+
+        function hideLoading() {
+            loadingTimeout = setTimeout(() => {
+                loadingOverlay.classList.remove('active');
+            }, 200);
+        }
+
+        function showLevelUpNotification(level, icon) {
+            const notification = document.createElement('div');
+            notification.className = 'level-up-notification';
+            notification.innerHTML = `${icon} LEVEL UP! ${icon}<br>Congratulations! You reached Level ${level}!`;
+            document.body.appendChild(notification);
+            setTimeout(() => notification.remove(), 3000);
+        }
+
+        function initTheme() {
+            const savedTheme = localStorage.getItem('theme') || 'light';
+            document.documentElement.setAttribute('data-theme', savedTheme);
+        }
+
+        function toggleTheme() {
+            const currentTheme = document.documentElement.getAttribute('data-theme');
+            const newTheme = currentTheme === 'light' ? 'dark' : 'light';
+            document.documentElement.setAttribute('data-theme', newTheme);
+            localStorage.setItem('theme', newTheme);
+        }
+
+        const api = async (url, options = {}) => {
+            try {
+                const res = await fetch(url, {
+                    ...options,
+                    headers: { 'Content-Type': 'application/json', ...options.headers }
+                });
+                if (res.status === 401) { currentUser = null; renderAuth(); return null; }
+                const data = await res.json();
+                if (!res.ok) return null;
+                return data;
+            } catch (e) { console.error('Fetch Error:', e); return null; }
+        };
+
+        const apiForm = async (url, formData) => {
+            try {
+                const res = await fetch(url, { method: 'POST', body: formData });
+                if (res.status === 401) { currentUser = null; renderAuth(); return null; }
+                return res.json();
+            } catch (e) { console.error('Form Error:', e); return null; }
+        };
+
+        // Audio functions
+        function initPostAudio(postId, musicUrl) {
+            const audioElement = new Audio(musicUrl);
+            audioElement.loop = true;
+            audioElement.volume = 0.5;
+            audioElement.preload = 'auto';
+            window[`postAudio_${postId}`] = audioElement;
+            window[`postAudioPlaying_${postId}`] = false;
+        }
+
+        window.togglePostMusic = function(postId) {
+            const audioElement = window[`postAudio_${postId}`];
+            const musicStatus = document.getElementById(`musicStatus-${postId}`);
+            if (!audioElement) return;
+            if (window[`postAudioPlaying_${postId}`]) {
+                audioElement.pause();
+                window[`postAudioPlaying_${postId}`] = false;
+                if (musicStatus) musicStatus.textContent = 'Music Off';
+            } else {
+                stopAllAudioExcept(postId);
+                audioElement.currentTime = 0;
+                audioElement.play().catch(e => console.log('Audio play failed:', e));
+                window[`postAudioPlaying_${postId}`] = true;
+                if (musicStatus) musicStatus.textContent = 'Music On';
+            }
+        };
+
+        function stopAllAudioExcept(postIdToKeep) {
+            for (let key in window) {
+                if (key.startsWith('postAudio_') && key !== `postAudio_${postIdToKeep}` && window[key] instanceof Audio) {
+                    window[key].pause();
+                    window[key].currentTime = 0;
+                    const playingKey = key.replace('postAudio_', 'postAudioPlaying_');
+                    if (window[playingKey]) window[playingKey] = false;
+                    const postId = key.replace('postAudio_', '');
+                    const statusSpan = document.getElementById(`musicStatus-${postId}`);
+                    if (statusSpan) statusSpan.textContent = 'Music Off';
+                }
+            }
+        }
+
+        function navigate(view) {
+            const main = document.getElementById('main');
+            main.style.opacity = '0';
+            main.style.transform = 'translateY(20px)';
+            setTimeout(() => {
+                currentView = view;
+                document.querySelectorAll('.bottom-nav button').forEach(btn => {
+                    btn.classList.toggle('active', btn.dataset.view === view);
+                });
+                switch(view) {
+                    case 'feed': renderFeed(); break;
+                    case 'explore': renderExplore(); break;
+                    case 'leaderboard': renderLeaderboard(); break;
+                    case 'upload': renderUpload(); break;
+                    case 'profile': currentProfileUserId = currentUser.id; renderProfile(currentUser.id); break;
+                }
+                setTimeout(() => {
+                    main.style.opacity = '1';
+                    main.style.transform = 'translateY(0)';
+                }, 50);
+            }, 200);
+        }
+
+        async function loadUser() {
+            showLoading();
+            const data = await api('/api/me');
+            if (data) {
+                currentUser = data;
+                document.getElementById('headerProfilePic').src = data.profilePic || 'https://via.placeholder.com/40';
+                document.getElementById('userInfo').style.display = 'flex';
+                document.getElementById('bottomNav').style.display = 'flex';
+                navigate(currentView);
+                hideLoading();
+                return true;
+            } else {
+                renderAuth();
+                hideLoading();
+                return false;
+            }
+        }
+
+        function renderAuth() {
+            currentUser = null;
+            document.getElementById('userInfo').style.display = 'none';
+            document.getElementById('bottomNav').style.display = 'none';
+            document.getElementById('main').innerHTML = `
+                <div class="auth-container">
+                    <h2 id="authTitle">Login</h2>
+                    <input type="text" id="username" placeholder="Username">
+                    <input type="password" id="password" placeholder="Password">
+                    <label style="display:flex; align-items:center; gap:5px; color: var(--text-primary);">
+                        <input type="checkbox" id="rememberMe"> Ingat saya
+                    </label>
+                    <button id="authSubmit">Login</button>
+                    <div class="toggle" id="authToggle">Belum punya akun? Register</div>
+                </div>
+            `;
+            let isLogin = true;
+            const title = document.getElementById('authTitle');
+            const submit = document.getElementById('authSubmit');
+            const toggle = document.getElementById('authToggle');
+            const username = document.getElementById('username');
+            const password = document.getElementById('password');
+            const remember = document.getElementById('rememberMe');
+            toggle.onclick = () => {
+                isLogin = !isLogin;
+                title.innerText = isLogin ? 'Login' : 'Register';
+                submit.innerText = isLogin ? 'Login' : 'Register';
+                toggle.innerText = isLogin ? 'Belum punya akun? Register' : 'Sudah punya akun? Login';
+            };
+            submit.onclick = async () => {
+                if (!username.value || !password.value) return alert('Isi semua field');
+                const endpoint = isLogin ? '/api/login' : '/api/register';
+                showLoading();
+                const data = await api(endpoint, {
+                    method: 'POST',
+                    body: JSON.stringify({ username: username.value, password: password.value, rememberMe: remember.checked })
+                });
+                hideLoading();
+                if (data?.success) {
+                    if (data.token) document.cookie = `rememberToken=${data.token}; path=/; max-age=2592000`;
+                    await loadUser();
+                } else alert(data?.error || 'Gagal');
+            };
+        }
+
+        // FEED
+        async function renderFeed() {
+            document.getElementById('main').innerHTML = '<div class="loading-spinner">Loading feed...</div>';
+            showLoading();
+            const data = await api('/api/feed');
+            hideLoading();
+            if (!data || !data.posts) { document.getElementById('main').innerHTML = '<div class="loading">Gagal memuat feed</div>'; return; }
+            
+            const imagePosts = data.posts.filter(post => post.mediaType === 'image');
+            
+            let html = '<div class="feed">';
+            for (let post of imagePosts) {
+                const mediaArray = post.mediaArray || [post];
+                if (post.musicUrl) initPostAudio(post.id, post.musicUrl);
+                html += `
+                    <div class="post-card" data-post-id="${post.id}" onclick="showPostDetail('${post.id}')">
+                        <div class="post-header" onclick="event.stopPropagation(); goToProfile('${post.userId}')">
+                            <img src="${post.userProfilePic || 'https://via.placeholder.com/40'}" alt="profile">
+                            <div>
+                                <span class="username">${escapeHtml(post.username)}</span>
+                                ${post.isVerified ? '<span class="verified-badge" title="Verified Account"></span>' : ''}
+                                ${post.isFromFollowing ? '<span class="following-badge">✓ Following</span>' : ''}
+                            </div>
+                        </div>
+                        <div class="post-media-container" id="mediaContainer-${post.id}" onclick="event.stopPropagation()">
+                            ${mediaArray.map((media, index) => `
+                                <div class="media-item">
+                                    <img class="post-media" src="${media.mediaUrl}" loading="lazy" onclick="window.open('${media.mediaUrl}')">
+                                </div>
+                            `).join('')}
+                            ${mediaArray.length > 1 ? `
+                                <div class="media-counter">1/${mediaArray.length}</div>
+                                <div class="media-dots" id="dots-${post.id}">
+                                    ${mediaArray.map((_, i) => `<span class="media-dot ${i === 0 ? 'active' : ''}" data-index="${i}" onclick="scrollToMedia('${post.id}', ${i})"></span>`).join('')}
+                                </div>
+                            ` : ''}
+                            ${post.musicUrl ? `
+                                <div class="music-indicator" onclick="event.stopPropagation(); togglePostMusic('${post.id}')">
+                                    <span class="music-icon">🎵</span>
+                                    <span id="musicStatus-${post.id}">Music Off</span>
+                                </div>
+                            ` : ''}
+                        </div>
+                        <div class="post-caption">${escapeHtml(post.caption || '')}</div>
+                        <div class="post-actions" onclick="event.stopPropagation()">
+                            <button class="like-btn ${post.isLiked ? 'liked' : ''}" onclick="likePost('${post.id}')">❤️ <span class="likes-count">${post.likesCount || 0}</span></button>
+                            <button class="comment-btn" onclick="showComments('${post.id}')">💬 <span class="comments-count">${post.commentsCount || 0}</span></button>
+                        </div>
+                    </div>
+                `;
+            }
+            if (imagePosts.length === 0) html += '<div class="empty-state"><div class="empty-state-icon">📷</div><div class="empty-state-title">Belum Ada Postingan Gambar</div><div class="empty-state-text">Upload foto atau lihat video di halaman Explore!</div></div>';
+            html += '</div>';
+            document.getElementById('main').innerHTML = html;
+            data.posts.forEach(post => { if (post.mediaArray && post.mediaArray.length > 1) setupMediaScroll(post.id); });
+        }
+
+        function escapeHtml(text) {
+            if (!text) return '';
+            const div = document.createElement('div');
+            div.textContent = text;
+            return div.innerHTML;
+        }
+
+        function setupMediaScroll(postId) {
+            const container = document.getElementById(`mediaContainer-${postId}`);
+            const dots = document.querySelectorAll(`#dots-${postId} .media-dot`);
+            if (container && dots.length) {
+                container.addEventListener('scroll', () => {
+                    const scrollLeft = container.scrollLeft;
+                    const itemWidth = container.offsetWidth;
+                    const activeIndex = Math.round(scrollLeft / itemWidth);
+                    dots.forEach((dot, index) => dot.classList.toggle('active', index === activeIndex));
+                    const counter = container.parentElement.querySelector('.media-counter');
+                    if (counter) counter.textContent = `${activeIndex + 1}/${dots.length}`;
+                });
+            }
+        }
+
+        window.scrollToMedia = function(postId, index) {
+            const container = document.getElementById(`mediaContainer-${postId}`);
+            if (container) {
+                const itemWidth = container.offsetWidth;
+                container.scrollTo({ left: index * itemWidth, behavior: 'smooth' });
+            }
+        };
+
+        window.showPostDetail = async function(postId) {
+            showLoading();
+            const feedData = await api('/api/feed');
+            const post = feedData?.posts?.find(p => p.id === postId);
+            if (!post) { hideLoading(); return; }
+            currentPost = post;
+            const commentsData = await api(`/api/post/${postId}/comments`);
+            const comments = commentsData?.comments || [];
+            hideLoading();
+            const mediaArray = post.mediaArray || [post];
+            let html = `
+                <div class="post-detail-header">
+                    <img src="${post.userProfilePic || 'https://via.placeholder.com/44'}" alt="profile" onclick="goToProfile('${post.userId}')">
+                    <div class="post-detail-header-info">
+                        <div class="post-detail-username" onclick="goToProfile('${post.userId}')">${escapeHtml(post.username)}${post.isVerified ? '<span class="verified-badge" title="Verified Account"></span>' : ''}</div>
+                        <div class="post-detail-time">${new Date(post.createdAt).toLocaleString('id-ID')}</div>
+                    </div>
+                </div>
+                <div class="post-detail-media-container" id="postDetailMediaContainer">
+                    ${mediaArray.map((media, index) => `
+                        <div class="post-detail-media-item">
+                            ${media.mediaType === 'image' ? `<img class="post-detail-media" src="${media.mediaUrl}" onclick="window.open('${media.mediaUrl}')">` : `<video class="post-detail-media" src="${media.mediaUrl}" autoplay loop playsinline preload="auto" controls></video>`}
+                        </div>
+                    `).join('')}
+                </div>
+                <div class="post-detail-caption">${escapeHtml(post.caption || '')}</div>
+                <div class="post-detail-actions">
+                    <button class="like-btn ${post.isLiked ? 'liked' : ''}" onclick="likePost('${post.id}')">❤️ <span class="likes-count">${post.likesCount || 0}</span></button>
+                    <button class="comment-btn" onclick="document.getElementById('postDetailCommentInput').focus()">💬 <span class="comments-count">${post.commentsCount || 0}</span></button>
+                </div>
+                <div class="post-detail-stats"><span>${post.likesCount || 0}</span> likes</div>
+                <div class="post-detail-comments" id="postDetailComments">
+            `;
+            if (comments.length > 0) {
+                comments.forEach(comment => {
+                    html += `<div class="post-detail-comment"><img src="${comment.profilePic || 'https://via.placeholder.com/32'}" onclick="goToProfile('${comment.userId}')"><div class="post-detail-comment-content"><div class="post-detail-comment-username" onclick="goToProfile('${comment.userId}')">${escapeHtml(comment.username)}${comment.isVerified ? '<span class="verified-badge"></span>' : ''}</div><div class="post-detail-comment-text">${escapeHtml(comment.text)}</div></div></div>`;
+                });
+            } else html += '<div style="text-align:center; padding:20px;">Belum ada komentar</div>';
+            html += `</div><div class="post-detail-add-comment"><input type="text" id="postDetailCommentInput" placeholder="Tulis komentar..."><button onclick="addPostDetailComment('${post.id}')">Kirim</button></div>`;
+            document.getElementById('postDetailContent').innerHTML = html;
+            document.getElementById('postDetailModal').classList.add('active');
+            setTimeout(() => {
+                document.querySelectorAll('.post-detail-media video').forEach(video => { video.muted = false; video.playsInline = true; video.play().catch(e => console.log('Auto play prevented:', e)); });
+            }, 100);
+        };
+
+        window.addPostDetailComment = async function(postId) {
+            const input = document.getElementById('postDetailCommentInput');
+            const text = input.value.trim();
+            if (!text) return;
+            showLoading();
+            const result = await api(`/api/post/${postId}/comment`, { method: 'POST', body: JSON.stringify({ text }) });
+            hideLoading();
+            if (result) { input.value = ''; showPostDetail(postId); if (currentView === 'feed') renderFeed(); }
+        };
+
+        // EXPLORE
+        async function renderExplore() {
+            document.getElementById('main').innerHTML = `<div class="search-container"><input type="text" class="search-input" id="searchInput" placeholder="Cari pengguna..."></div><div id="exploreContent"></div>`;
+            const searchInput = document.getElementById('searchInput');
+            const exploreContent = document.getElementById('exploreContent');
+            exploreContent.innerHTML = '<div class="loading-spinner">Loading posts...</div>';
+            showLoading();
+            const data = await api('/api/explore');
+            hideLoading();
+            if (data && data.posts && data.posts.length > 0) {
+                let html = '<div class="explore-grid">';
+                data.posts.forEach(post => {
+                    const mediaCount = post.mediaArray ? post.mediaArray.length : 1;
+                    if (post.mediaType === 'image') {
+                        html += `<div class="explore-item" onclick="showPostDetail('${post.id}')"><img src="${post.mediaUrl}" loading="lazy">${mediaCount > 1 ? `<span class="media-count">${mediaCount}</span>` : ''}${post.musicUrl ? `<span class="music-badge">🎵</span>` : ''}</div>`;
+                    } else {
+                        html += `<div class="explore-item" onclick="showPostDetail('${post.id}')"><video src="${post.mediaUrl}" preload="metadata" muted playsinline style="background:#000;"></video>${mediaCount > 1 ? `<span class="media-count">${mediaCount}</span>` : ''}${post.musicUrl ? `<span class="music-badge">🎵</span>` : ''}</div>`;
+                    }
+                });
+                html += '</div>';
+                exploreContent.innerHTML = html;
+                
+                document.querySelectorAll('.explore-grid video').forEach(video => {
+                    video.style.backgroundColor = '#000';
+                    video.style.objectFit = 'cover';
+                    video.load();
+                });
+            } else {
+                exploreContent.innerHTML = `<div class="empty-state"><div class="empty-state-icon">🔍</div><div class="empty-state-title">Jelajahi Konten</div><div class="empty-state-text">Belum ada postingan dari pengguna lain.</div><button class="edit-profile-btn" onclick="navigate('upload')" style="margin-top:16px;">Upload Postingan</button></div>`;
+            }
+            
+            searchInput.addEventListener('input', async (e) => {
+                const query = e.target.value;
+                if (query.length < 2) {
+                    if (data && data.posts && data.posts.length > 0) {
+                        let html = '<div class="explore-grid">';
+                        data.posts.forEach(post => {
+                            const mediaCount = post.mediaArray ? post.mediaArray.length : 1;
+                            if (post.mediaType === 'image') {
+                                html += `<div class="explore-item" onclick="showPostDetail('${post.id}')"><img src="${post.mediaUrl}" loading="lazy">${mediaCount > 1 ? `<span class="media-count">${mediaCount}</span>` : ''}${post.musicUrl ? `<span class="music-badge">🎵</span>` : ''}</div>`;
+                            } else {
+                                html += `<div class="explore-item" onclick="showPostDetail('${post.id}')"><video src="${post.mediaUrl}" preload="metadata" muted playsinline style="background:#000;"></video>${mediaCount > 1 ? `<span class="media-count">${mediaCount}</span>` : ''}${post.musicUrl ? `<span class="music-badge">🎵</span>` : ''}</div>`;
+                            }
+                        });
+                        html += '</div>';
+                        exploreContent.innerHTML = html;
+                        
+                        document.querySelectorAll('.explore-grid video').forEach(video => {
+                            video.style.backgroundColor = '#000';
+                            video.style.objectFit = 'cover';
+                            video.load();
+                        });
+                    }
+                    return;
+                }
+                showLoading();
+                const searchData = await api(`/api/search?q=${encodeURIComponent(query)}`);
+                hideLoading();
+                if (searchData && searchData.users && searchData.users.length > 0) {
+                    let html = '<div class="search-results"><h4>🔍 Hasil Pencarian</h4>';
+                    searchData.users.forEach(user => { 
+                        html += `
+                            <div class="search-item" onclick="goToProfile('${user.id}')">
+                                <img src="${user.profilePic || 'https://via.placeholder.com/48'}" alt="${escapeHtml(user.username)}">
+                                <div>
+                                    <strong>${escapeHtml(user.username)}${user.isVerified ? '<span class="verified-badge" title="Verified"></span>' : ''}</strong>
+                                    ${user.bio ? `<div style="font-size: 12px; color: var(--text-secondary); margin-top: 4px;">${escapeHtml(user.bio.substring(0, 50))}${user.bio.length > 50 ? '...' : ''}</div>` : '<div style="font-size: 12px; color: var(--text-tertiary); margin-top: 4px;">Tidak ada bio</div>'}
+                                </div>
+                            </div>
+                        `; 
+                    });
+                    html += '</div>';
+                    exploreContent.innerHTML = html;
+                } else {
+                    exploreContent.innerHTML = '<div class="empty-state"><div class="empty-state-icon">🔍</div><div class="empty-state-title">Tidak Ditemukan</div><div class="empty-state-text">Pengguna dengan username tersebut tidak ditemukan.</div></div>';
+                }
+            });
+        }
+
+        function renderUpload() {
+            selectedFiles = []; selectedMusic = null;
+            document.getElementById('main').innerHTML = `
+                <div class="upload-container"><h2>Upload Post</h2><textarea id="caption" placeholder="Tulis caption..." rows="3"></textarea>
+                <div class="file-input-container"><label class="file-input-label" for="mediaFiles"><span>📷</span><span>Pilih Media (max 5 file)</span></label><input type="file" id="mediaFiles" accept="image/*,video/*" multiple onchange="handleFileSelect(event)"></div>
+                <div class="selected-files" id="selectedFiles"></div>
+                <div class="music-input-container"><label class="music-input-label" for="musicFile"><span>🎵</span><span>Tambah Musik Background (Opsional)</span></label><input type="file" id="musicFile" accept="audio/*" onchange="handleMusicSelect(event)"><div id="selectedMusic" class="selected-music" style="display: none;"><span>🎵</span><span class="music-name" id="musicName"></span><button class="remove-music" onclick="removeMusic()">×</button></div></div>
+                <button id="uploadBtn" onclick="uploadPost()">Upload Postingan</button></div>`;
+        }
+
+        window.handleFileSelect = function(event) {
+            const files = Array.from(event.target.files);
+            if (files.length + selectedFiles.length > 5) { alert('Maksimal 5 file!'); return; }
+            for (let file of files) { if (file.size > 50 * 1024 * 1024) { alert(`File ${file.name} terlalu besar!`); return; } selectedFiles.push(file); }
+            updateFilePreviews();
+        };
+
+        function updateFilePreviews() {
+            const container = document.getElementById('selectedFiles');
+            if (selectedFiles.length === 0) { container.innerHTML = ''; return; }
+            let html = '';
+            selectedFiles.forEach((file, index) => {
+                const url = URL.createObjectURL(file);
+                const fileType = file.type.startsWith('image/') ? 'image' : 'video';
+                html += `<div class="file-preview-item">${fileType === 'image' ? `<img src="${url}">` : `<video src="${url}" muted></video>`}<div><div class="file-name">${file.name.substring(0,20)}</div></div><button class="remove-file" onclick="removeFile(${index})">×</button></div>`;
+            });
+            container.innerHTML = html;
+        }
+
+        window.removeFile = function(index) { selectedFiles.splice(index, 1); updateFilePreviews(); };
+        window.handleMusicSelect = function(event) {
+            const file = event.target.files[0];
+            if (!file) return;
+            if (file.size > 10 * 1024 * 1024) { alert('File musik maksimal 10MB!'); return; }
+            selectedMusic = file;
+            document.getElementById('selectedMusic').style.display = 'flex';
+            document.getElementById('musicName').textContent = file.name;
+        };
+        window.removeMusic = function() { selectedMusic = null; document.getElementById('selectedMusic').style.display = 'none'; document.getElementById('musicFile').value = ''; };
+        window.uploadPost = async function() {
+            if (selectedFiles.length === 0) { alert('Pilih minimal 1 file media!'); return; }
+            const caption = document.getElementById('caption').value;
+            const formData = new FormData();
+            selectedFiles.forEach((file, index) => formData.append(`media${index}`, file));
+            formData.append('fileCount', selectedFiles.length);
+            formData.append('caption', caption);
+            if (selectedMusic) formData.append('music', selectedMusic);
+            const uploadBtn = document.getElementById('uploadBtn');
+            uploadBtn.disabled = true;
+            uploadBtn.textContent = 'Uploading...';
+            showLoading();
+            const result = await apiForm('/api/upload', formData);
+            hideLoading();
+            uploadBtn.disabled = false;
+            uploadBtn.textContent = 'Upload Postingan';
+            if (result?.success) {
+                if (result.leveledUp) showLevelUpNotification(result.newLevel, '🎉');
+                alert('Upload berhasil! XP +50');
+                navigate('feed');
+            } else alert(result?.error || 'Upload gagal');
+        };
+
+        // LEADERBOARD FUNCTIONS
+        async function renderLeaderboard() {
+            const main = document.getElementById('main');
+            main.innerHTML = `
+                <div class="leaderboard-container">
+                    <div class="leaderboard-tabs">
+                        <button class="leaderboard-tab active" data-tab="all">🏆 Semua User</button>
+                        <button class="leaderboard-tab" data-tab="developers">👑 Developer</button>
+                    </div>
+                    <div id="leaderboardContent">
+                        <div class="loading-spinner">Loading leaderboard...</div>
+                    </div>
+                </div>
+            `;
+            
+            document.querySelectorAll('.leaderboard-tab').forEach(tab => {
+                tab.addEventListener('click', () => {
+                    document.querySelectorAll('.leaderboard-tab').forEach(t => t.classList.remove('active'));
+                    tab.classList.add('active');
+                    const tabType = tab.dataset.tab;
+                    loadLeaderboardData(tabType);
+                });
+            });
+            
+            await loadLeaderboardData('all');
+        }
+
+        async function loadLeaderboardData(type) {
+            const contentDiv = document.getElementById('leaderboardContent');
+            showLoading();
+            
+            const data = await api('/api/leaderboard');
+            hideLoading();
+            
+            if (!data || !data.success) {
+                contentDiv.innerHTML = '<div class="empty-leaderboard">Gagal memuat leaderboard</div>';
+                return;
+            }
+            
+            const users = type === 'developers' ? data.topDevelopers : data.topUsers;
+            const isDeveloperView = type === 'developers';
+            
+            if (users.length === 0) {
+                contentDiv.innerHTML = `<div class="empty-leaderboard">${isDeveloperView ? 'Belum ada Developer' : 'Belum ada user'}</div>`;
+                return;
+            }
+            
+            let html = `
+                <div class="leaderboard-stats-card">
+                    <div class="rank-number">#${data.currentUserRank}</div>
+                    <div class="rank-label">Peringkat Kamu dari ${data.totalUsers} User</div>
+                    <div class="level-info">
+                        <div>
+                            <div class="value">${data.topUsers.find(u => u.userId === currentUser.id)?.level || 1}</div>
+                            <div class="rank-label">Level</div>
+                        </div>
+                        <div>
+                            <div class="value">${data.topUsers.find(u => u.userId === currentUser.id)?.xp || 0}</div>
+                            <div class="rank-label">XP</div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="leaderboard-list">
+                    <div class="leaderboard-header">
+                        <div class="rank-col">#</div>
+                        <div class="user-col">User</div>
+                        <div class="level-col">Level</div>
+                        <div class="xp-col">XP</div>
+                        <div class="posts-col">Posts</div>
+                    </div>
+            `;
+            
+            users.forEach((user, index) => {
+                const rank = index + 1;
+                let rankDisplay = rank;
+                let rankClass = '';
+                
+                if (rank === 1) {
+                    rankDisplay = '🥇';
+                    rankClass = 'rank-medal-1';
+                } else if (rank === 2) {
+                    rankDisplay = '🥈';
+                    rankClass = 'rank-medal-2';
+                } else if (rank === 3) {
+                    rankDisplay = '🥉';
+                    rankClass = 'rank-medal-3';
+                }
+                
+                const isCurrentUser = user.userId === currentUser.id;
+                
+                html += `
+                    <div class="leaderboard-item ${isCurrentUser ? 'current-user' : ''}" onclick="goToProfile('${user.userId}')">
+                        <div class="leaderboard-rank ${rankClass}">${rankDisplay}</div>
+                        <div class="leaderboard-user">
+                            <img src="${user.profilePic || 'https://via.placeholder.com/44'}" alt="${escapeHtml(user.username)}">
+                            <div class="leaderboard-user-info">
+                                <div class="leaderboard-username">
+                                    ${escapeHtml(user.username)}
+                                    ${user.isVerified ? '<span class="verified-badge" title="Verified"></span>' : ''}
+                                    ${user.isAdmin && isDeveloperView ? '<span class="developer-badge-small">Developer</span>' : ''}
+                                </div>
+                            </div>
+                        </div>
+                        <div class="leaderboard-level">Lv.${user.level}</div>
+                        <div class="leaderboard-xp">${user.xp.toLocaleString()}</div>
+                        <div class="leaderboard-posts">${user.totalPosts}</div>
+                    </div>
+                `;
+            });
+            
+            html += '</div>';
+            contentDiv.innerHTML = html;
+        }
+
+        // ==================== WALLPAPER FUNCTIONS ====================
+        
+        function initWallpaperSettings() {
+            // Tab switching
+            document.querySelectorAll('.wallpaper-tab').forEach(tab => {
+                tab.addEventListener('click', () => {
+                    document.querySelectorAll('.wallpaper-tab').forEach(t => t.classList.remove('active'));
+                    tab.classList.add('active');
+                    
+                    const tabType = tab.dataset.wallpaperTab;
+                    currentWallpaperType = tabType;
+                    
+                    document.getElementById('wallpaperMediaTab').style.display = tabType === 'image' ? 'block' : 'none';
+                    document.getElementById('wallpaperColorTab').style.display = tabType === 'color' ? 'block' : 'none';
+                    document.getElementById('wallpaperGradientTab').style.display = tabType === 'gradient' ? 'block' : 'none';
+                    
+                    updateWallpaperPreview();
+                });
+            });
+            
+            // Color options
+            document.querySelectorAll('.color-option').forEach(option => {
+                option.addEventListener('click', () => {
+                    document.querySelectorAll('.color-option').forEach(o => o.classList.remove('selected'));
+                    option.classList.add('selected');
+                    currentWallpaperValue = option.dataset.color;
+                    updateWallpaperPreview();
+                });
+            });
+            
+            // Custom color picker
+            const customColorPicker = document.getElementById('customColorPicker');
+            if (customColorPicker) {
+                customColorPicker.addEventListener('change', () => {
+                    document.querySelectorAll('.color-option').forEach(o => o.classList.remove('selected'));
+                    currentWallpaperValue = customColorPicker.value;
+                    updateWallpaperPreview();
+                });
+            }
+            
+            // Gradient options
+            document.querySelectorAll('.gradient-option').forEach(option => {
+                option.addEventListener('click', () => {
+                    document.querySelectorAll('.gradient-option').forEach(o => o.classList.remove('selected'));
+                    option.classList.add('selected');
+                    currentWallpaperValue = option.dataset.gradient;
+                    updateWallpaperPreview();
+                });
+            });
+            
+            // Blur toggle
+            const blurToggle = document.getElementById('blurToggle');
+            const blurToggleSwitch = document.getElementById('blurToggleSwitch');
+            if (blurToggle) {
+                blurToggle.addEventListener('click', () => {
+                    currentWallpaperBlur = !currentWallpaperBlur;
+                    if (currentWallpaperBlur) {
+                        blurToggleSwitch.classList.add('active');
+                    } else {
+                        blurToggleSwitch.classList.remove('active');
+                    }
+                    updateWallpaperPreview();
+                });
+            }
+            
+            // Wallpaper upload
+            document.getElementById('editWallpaperInput').addEventListener('change', async (e) => {
+                if (e.target.files && e.target.files[0]) {
+                    const file = e.target.files[0];
+                    if (file.size > 20 * 1024 * 1024) {
+                        alert('Ukuran file maksimal 20MB!');
+                        return;
+                    }
+                    
+                    tempWallpaperFile = file;
+                    
+                    // Preview
+                    const reader = new FileReader();
+                    reader.onload = (event) => {
+                        tempWallpaperPreview = event.target.result;
+                        currentWallpaperType = 'image';
+                        currentWallpaperValue = tempWallpaperPreview;
+                        updateWallpaperPreview();
+                        
+                        // Show preview element
+                        const previewDiv = document.getElementById('wallpaperMediaPreview');
+                        const imgPreview = document.getElementById('wallpaperMediaPreviewImg');
+                        const videoPreview = document.getElementById('wallpaperMediaPreviewVideo');
+                        
+                        if (file.type.startsWith('image/')) {
+                            imgPreview.src = tempWallpaperPreview;
+                            imgPreview.style.display = 'block';
+                            videoPreview.style.display = 'none';
+                            if (videoPreview.src) {
+                                videoPreview.pause();
+                            }
+                        } else if (file.type.startsWith('video/')) {
+                            videoPreview.src = tempWallpaperPreview;
+                            videoPreview.style.display = 'block';
+                            imgPreview.style.display = 'none';
+                            videoPreview.play().catch(e => console.log('Video preview play error:', e));
+                        }
+                        previewDiv.style.display = 'block';
+                    };
+                    reader.readAsDataURL(file);
+                    
+                    // Switch to media tab
+                    document.querySelectorAll('.wallpaper-tab').forEach(tab => {
+                        tab.classList.toggle('active', tab.dataset.wallpaperTab === 'image');
+                    });
+                    document.getElementById('wallpaperMediaTab').style.display = 'block';
+                    document.getElementById('wallpaperColorTab').style.display = 'none';
+                    document.getElementById('wallpaperGradientTab').style.display = 'none';
+                }
+            });
+        }
+
+        function updateWallpaperPreview() {
+            const previewArea = document.getElementById('wallpaperPreviewArea');
+            const overlay = document.getElementById('wallpaperPreviewOverlay');
+            
+            if (!previewArea) return;
+            
+            // Clear previous content
+            previewArea.innerHTML = '';
+            previewArea.style.background = '';
+            previewArea.style.filter = '';
+            previewArea.style.transform = '';
+            
+            const isVideo = currentWallpaperType === 'image' && currentWallpaperValue && 
+                            (currentWallpaperValue.endsWith('.mp4') || currentWallpaperValue.endsWith('.webm') || 
+                             currentWallpaperValue.includes('blob:') || (tempWallpaperFile && tempWallpaperFile.type?.startsWith('video/')));
+            
+            if (isVideo && currentWallpaperValue) {
+                // Create video element for preview
+                const video = document.createElement('video');
+                video.src = currentWallpaperValue;
+                video.autoplay = true;
+                video.loop = true;
+                video.muted = true;
+                video.playsInline = true;
+                video.style.width = '100%';
+                video.style.height = '100%';
+                video.style.objectFit = 'cover';
+                if (currentWallpaperBlur) {
+                    video.style.filter = 'blur(8px)';
+                    video.style.transform = 'scale(1.05)';
+                }
+                previewArea.appendChild(video);
+                if (overlay) overlay.style.display = 'flex';
+                video.play().catch(e => console.log('Video preview play error:', e));
+            } else if (currentWallpaperType === 'image' && currentWallpaperValue) {
+                // Image preview
+                previewArea.style.backgroundImage = `url('${currentWallpaperValue}')`;
+                previewArea.style.backgroundSize = 'cover';
+                previewArea.style.backgroundPosition = 'center';
+                if (currentWallpaperBlur) {
+                    previewArea.style.filter = 'blur(8px)';
+                    previewArea.style.transform = 'scale(1.05)';
+                }
+                if (overlay) overlay.style.display = 'flex';
+            } else if (currentWallpaperType === 'color' && currentWallpaperValue) {
+                previewArea.style.background = currentWallpaperValue;
+                if (currentWallpaperBlur) {
+                    previewArea.style.filter = 'blur(8px)';
+                }
+                if (overlay) overlay.style.display = 'flex';
+            } else if (currentWallpaperType === 'gradient' && currentWallpaperValue) {
+                previewArea.style.background = currentWallpaperValue;
+                if (currentWallpaperBlur) {
+                    previewArea.style.filter = 'blur(8px)';
+                }
+                if (overlay) overlay.style.display = 'flex';
+            } else {
+                previewArea.style.background = 'linear-gradient(135deg, #667eea, #764ba2)';
+                if (overlay) overlay.style.display = 'flex';
+            }
+        }
+
+        async function loadUserWallpaperSettings() {
+            const data = await api('/api/profile/wallpaper');
+            if (data && data.success && data.settings) {
+                currentWallpaperType = data.settings.type || 'image';
+                currentWallpaperValue = data.settings.value || '';
+                currentWallpaperBlur = data.settings.blur || false;
+                
+                // Update UI
+                const blurToggleSwitch = document.getElementById('blurToggleSwitch');
+                if (blurToggleSwitch) {
+                    if (currentWallpaperBlur) {
+                        blurToggleSwitch.classList.add('active');
+                    } else {
+                        blurToggleSwitch.classList.remove('active');
+                    }
+                }
+                
+                // Update active tab
+                document.querySelectorAll('.wallpaper-tab').forEach(tab => {
+                    tab.classList.toggle('active', tab.dataset.wallpaperTab === currentWallpaperType);
+                });
+                
+                // Update visibility of tab contents
+                document.getElementById('wallpaperMediaTab').style.display = currentWallpaperType === 'image' ? 'block' : 'none';
+                document.getElementById('wallpaperColorTab').style.display = currentWallpaperType === 'color' ? 'block' : 'none';
+                document.getElementById('wallpaperGradientTab').style.display = currentWallpaperType === 'gradient' ? 'block' : 'none';
+                
+                // Update selected options
+                if (currentWallpaperType === 'color') {
+                    document.querySelectorAll('.color-option').forEach(opt => {
+                        opt.classList.toggle('selected', opt.dataset.color === currentWallpaperValue);
+                    });
+                    if (document.getElementById('customColorPicker')) {
+                        document.getElementById('customColorPicker').value = currentWallpaperValue;
+                    }
+                } else if (currentWallpaperType === 'gradient') {
+                    document.querySelectorAll('.gradient-option').forEach(opt => {
+                        opt.classList.toggle('selected', opt.dataset.gradient === currentWallpaperValue);
+                    });
+                } else if (currentWallpaperType === 'image' && currentWallpaperValue) {
+                    const previewDiv = document.getElementById('wallpaperMediaPreview');
+                    const imgPreview = document.getElementById('wallpaperMediaPreviewImg');
+                    const videoPreview = document.getElementById('wallpaperMediaPreviewVideo');
+                    
+                    const isVideo = currentWallpaperValue.endsWith('.mp4') || currentWallpaperValue.endsWith('.webm') || 
+                                   currentWallpaperValue.includes('video') || currentWallpaperValue.includes('blob:');
+                    
+                    if (isVideo) {
+                        videoPreview.src = currentWallpaperValue;
+                        videoPreview.style.display = 'block';
+                        imgPreview.style.display = 'none';
+                        previewDiv.style.display = 'block';
+                        videoPreview.play().catch(e => console.log('Video preview play error:', e));
+                    } else if (currentWallpaperValue) {
+                        imgPreview.src = currentWallpaperValue;
+                        imgPreview.style.display = 'block';
+                        videoPreview.style.display = 'none';
+                        previewDiv.style.display = 'block';
+                    }
+                }
+                
+                updateWallpaperPreview();
+            }
+        }
+
+        async function saveWallpaperSettings() {
+            let wallpaperValue = currentWallpaperValue;
+            
+            // If there's a new file to upload
+            if (tempWallpaperFile && currentWallpaperType === 'image') {
+                const formData = new FormData();
+                formData.append('wallpaper', tempWallpaperFile);
+                const uploadResult = await apiForm('/api/profile/upload-wallpaper', formData);
+                if (uploadResult && uploadResult.success) {
+                    wallpaperValue = uploadResult.wallpaperUrl;
+                } else {
+                    alert('Gagal upload wallpaper');
+                    return false;
+                }
+            }
+            
+            const result = await api('/api/profile/wallpaper', {
+                method: 'POST',
+                body: JSON.stringify({
+                    wallpaperType: currentWallpaperType,
+                    wallpaperValue: wallpaperValue,
+                    blur: currentWallpaperBlur
+                })
+            });
+            
+            return result;
+        }
+
+        // PROFILE
+        async function renderProfile(userId) {
+            document.getElementById('main').innerHTML = '<div class="loading-spinner">Loading profile...</div>';
+            showLoading();
+            const profile = await api(`/api/profile/${userId}`);
+            if (!profile) { hideLoading(); return navigate('feed'); }
+            const isOwnProfile = userId === currentUser.id;
+            
+            let badgesHtml = '';
+            if (profile.badges && profile.badges.length > 0) {
+                badgesHtml = '<div class="badges-container">';
+                profile.badges.forEach(badge => { 
+                    badgesHtml += `<span class="custom-badge" style="background: ${badge.color}20; color: ${badge.color}; border: 1px solid ${badge.color}">${badge.icon} ${badge.name}</span>`; 
+                });
+                badgesHtml += '</div>';
+            }
+            
+            // Get wallpaper settings
+            const wallpaperSettings = profile.wallpaperSettings || { type: 'image', value: profile.wallpaper, blur: false };
+            const isVideoWallpaper = wallpaperSettings.type === 'image' && wallpaperSettings.value && 
+                                     (wallpaperSettings.value.endsWith('.mp4') || wallpaperSettings.value.endsWith('.webm') || 
+                                      wallpaperSettings.value.includes('video'));
+            
+            let wallpaperHtml = '';
+            
+            if (isVideoWallpaper && wallpaperSettings.value) {
+                // For video wallpaper
+                wallpaperHtml = `
+                    <video class="profile-wallpaper-video ${wallpaperSettings.blur ? 'blur-effect' : ''}" 
+                           src="${wallpaperSettings.value}" 
+                           autoplay 
+                           loop 
+                           muted 
+                           playsinline
+                           style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; object-fit: cover;">
+                    </video>
+                `;
+            } else if (wallpaperSettings.type === 'image' && wallpaperSettings.value) {
+                // For image wallpaper
+                wallpaperHtml = `<div class="profile-wallpaper-image" style="background-image: url('${wallpaperSettings.value}'); background-size: cover; background-position: center; width: 100%; height: 100%; ${wallpaperSettings.blur ? 'filter: blur(8px); transform: scale(1.05);' : ''}"></div>`;
+            } else if (wallpaperSettings.type === 'color' && wallpaperSettings.value) {
+                wallpaperHtml = `<div class="profile-wallpaper-color" style="background: ${wallpaperSettings.value}; width: 100%; height: 100%; ${wallpaperSettings.blur ? 'filter: blur(8px);' : ''}"></div>`;
+            } else if (wallpaperSettings.type === 'gradient' && wallpaperSettings.value) {
+                wallpaperHtml = `<div class="profile-wallpaper-gradient" style="background: ${wallpaperSettings.value}; width: 100%; height: 100%; ${wallpaperSettings.blur ? 'filter: blur(8px);' : ''}"></div>`;
+            } else {
+                wallpaperHtml = `<div class="profile-wallpaper-default" style="background-image: url('${profile.wallpaper || 'https://via.placeholder.com/400x150'}'); background-size: cover; background-position: center; width: 100%; height: 100%;"></div>`;
+            }
+            
+            let html = `
+                <div class="profile-header">
+                    <div class="profile-wallpaper" style="position: relative; overflow: hidden;">
+                        ${wallpaperHtml}
+                    </div>
+                    <div class="profile-info">
+                        <div class="profile-avatar-wrapper">
+                            <img class="profile-pic-large" src="${profile.profilePic || 'https://via.placeholder.com/90'}" alt="profile">
+                            ${profile.isVerified ? '<div class="profile-verified-sticker" title="Verified Account"></div>' : ''}
+                        </div>
+                        
+                        <div class="profile-name-container">
+                            <span class="profile-username">${escapeHtml(profile.username)}</span>
+                            ${profile.isVerified ? '<span class="verified-badge" title="Verified Account"></span>' : ''}
+                            ${profile.isAdmin ? '<span class="admin-badge" title="Developer">Developer</span>' : ''}
+                        </div>
+                        
+                        <div class="profile-bio">${escapeHtml(profile.bio || 'Belum ada bio')}</div>
+                        
+                        <div class="level-container">
+                            <div class="level-header">
+                                <span>${profile.levelIcon || '⭐'} Level ${profile.level || 1} - ${profile.levelName || 'Newbie'}</span>
+                                <span>${profile.xp || 0} XP</span>
+                            </div>
+                            <div class="level-bar">
+                                <div class="level-progress" style="width: ${profile.xpProgress || 0}%"></div>
+                            </div>
+                        </div>
+                        
+                        ${badgesHtml}
+                        
+                        <div class="profile-stats">
+                            <div onclick="showUserPosts('${userId}')">
+                                <span class="number">${profile.posts || 0}</span>
+                                <span class="label">Posts</span>
+                            </div>
+                            <div>
+                                <span class="number">${profile.followers || 0}</span>
+                                <span class="label">Followers</span>
+                            </div>
+                            <div>
+                                <span class="number">${profile.following || 0}</span>
+                                <span class="label">Following</span>
+                            </div>
+                            <div>
+                                <span class="number">${profile.totalLikes || 0}</span>
+                                <span class="label">Likes</span>
+                            </div>
+                        </div>
+                        <div class="profile-actions">`;
+            
+            if (isOwnProfile) { 
+                html += `<button class="edit-profile-btn" onclick="showEditProfile()">✏️ Edit Profil</button>`; 
+                if (currentUser.isAdmin) html += `<button class="admin-panel-btn" onclick="showAdminPanel()">👑 Developer Panel</button>`; 
+            } else { 
+                html += `<button class="follow-btn ${profile.isFollowing ? 'following' : ''}" onclick="toggleFollow('${userId}')">${profile.isFollowing ? '✓ Following' : '+ Follow'}</button>`; 
+            }
+            
+            html += `</div></div></div><div id="profilePosts"></div>`;
+            document.getElementById('main').innerHTML = html;
+            
+            // Video autoplay handling
+            const videoElement = document.querySelector('.profile-wallpaper-video');
+            if (videoElement) {
+                videoElement.play().catch(e => console.log('Video autoplay prevented:', e));
+            }
+            
+            const postsData = await api(`/api/user/${userId}/posts`);
+            hideLoading();
+            if (postsData && postsData.posts) {
+                let postsHtml = '<div class="posts-grid">';
+                postsData.posts.forEach(post => {
+                    if (post.mediaType === 'image') {
+                        postsHtml += `<div class="grid-item" onclick="showPostDetail('${post.id}')"><img src="${post.mediaUrl}" loading="lazy">${post.mediaArray && post.mediaArray.length > 1 ? `<span class="media-count">${post.mediaArray.length}</span>` : ''}${post.musicUrl ? `<span class="music-badge">🎵</span>` : ''}</div>`;
+                    } else {
+                        postsHtml += `<div class="grid-item" onclick="showPostDetail('${post.id}')"><video src="${post.mediaUrl}" preload="metadata" muted playsinline style="background:#000; object-fit:cover;"></video>${post.mediaArray && post.mediaArray.length > 1 ? `<span class="media-count">${post.mediaArray.length}</span>` : ''}${post.musicUrl ? `<span class="music-badge">🎵</span>` : ''}</div>`;
+                    }
+                });
+                postsHtml += '</div>';
+                document.getElementById('profilePosts').innerHTML = postsHtml;
+                
+                document.querySelectorAll('#profilePosts video').forEach(video => {
+                    video.style.backgroundColor = '#000';
+                    video.style.objectFit = 'cover';
+                    video.load();
+                });
+            }
+        }
+
+        async function likePost(postId) {
+            showLoading();
+            const result = await api(`/api/post/${postId}/like`, { method: 'POST' });
+            hideLoading();
+            if (result) {
+                const postCard = document.querySelector(`.post-card[data-post-id="${postId}"]`);
+                if (postCard) { const likeBtn = postCard.querySelector('.like-btn'); const likesCount = postCard.querySelector('.likes-count'); likeBtn.classList.toggle('liked', result.liked); likesCount.textContent = result.likesCount; }
+                if (currentPost && currentPost.id === postId) { const likeBtnDetail = document.querySelector('.post-detail-actions .like-btn'); if (likeBtnDetail) { likeBtnDetail.classList.toggle('liked', result.liked); likeBtnDetail.querySelector('.likes-count').textContent = result.likesCount; } }
+            }
+        }
+
+        async function showComments(postId) {
+            commentsPostId = postId;
+            const modal = document.getElementById('commentsModal');
+            const container = document.getElementById('commentsContainer');
+            commentMediaFile = null;
+            removeCommentMedia();
+            document.getElementById('commentMediaInput').onchange = handleCommentMediaSelect;
+            showLoading();
+            const data = await api(`/api/post/${postId}/comments`);
+            hideLoading();
+            let html = '';
+            if (data && data.comments && data.comments.length > 0) {
+                data.comments.forEach(comment => {
+                    const isSticker = comment.mediaType === 'image' && comment.mediaUrl && 
+                                     (comment.mediaUrl.includes('sticker') || comment.text === '');
+                    
+                    html += `<div class="comment-item">
+                        <img src="${comment.profilePic || 'https://via.placeholder.com/36'}" onclick="goToProfile('${comment.userId}')">
+                        <div class="comment-bubble">
+                            <div class="comment-username" onclick="goToProfile('${comment.userId}')">
+                                ${escapeHtml(comment.username)}${comment.isVerified ? '<span class="verified-badge"></span>' : ''}
+                            </div>
+                            ${comment.text ? `<div class="comment-text">${escapeHtml(comment.text)}</div>` : ''}
+                            ${comment.mediaUrl ? `
+                                <div class="comment-media ${isSticker ? 'sticker-media' : ''}">
+                                    ${comment.mediaType === 'image' 
+                                        ? `<img src="${comment.mediaUrl}" onclick="window.open('${comment.mediaUrl}')" style="${isSticker ? 'width:120px; height:120px; object-fit:cover; border-radius:16px;' : 'max-width:200px; max-height:200px; border-radius:12px;'}">`
+                                        : `<video src="${comment.mediaUrl}" controls preload="metadata" style="${isSticker ? 'width:120px; height:120px; object-fit:cover; border-radius:16px;' : 'max-width:200px; max-height:200px; border-radius:12px;'}"></video>`
+                                    }
+                                </div>
+                            ` : ''}
+                            <div class="comment-time">${new Date(comment.createdAt).toLocaleString('id-ID', { hour: '2-digit', minute: '2-digit' })}</div>
+                        </div>
+                    </div>`;
+                });
+            } else html = '<div style="text-align:center; padding:30px; color:var(--text-tertiary);">💬 Belum ada komentar.<br>Jadilah yang pertama!</div>';
+            container.innerHTML = html;
+            container.scrollTop = container.scrollHeight;
+            modal.classList.add('active');
+        }
+
+        async function handleCommentMediaSelect(e) {
+            const file = e.target.files[0];
+            if (!file) return;
+            if (file.size > 2 * 1024 * 1024) { alert('Ukuran file maksimal 2MB!'); return; }
+            const reader = new FileReader();
+            reader.onload = (e) => {
+                const previewDiv = document.getElementById('commentMediaPreview');
+                const imgPreview = document.getElementById('commentMediaPreviewImg');
+                const videoPreview = document.getElementById('commentMediaPreviewVideo');
+                if (file.type.startsWith('image/')) {
+                    imgPreview.src = e.target.result;
+                    imgPreview.style.display = 'block';
+                    videoPreview.style.display = 'none';
+                } else {
+                    videoPreview.src = e.target.result;
+                    videoPreview.style.display = 'block';
+                    imgPreview.style.display = 'none';
+                }
+                previewDiv.style.display = 'block';
+                previewDiv.style.animation = 'popIn 0.3s ease';
+            };
+            reader.readAsDataURL(file);
+            const formData = new FormData(); formData.append('media', file);
+            showLoading();
+            const result = await apiForm('/api/comment/upload-media', formData);
+            hideLoading();
+            if (result && result.success) commentMediaFile = { url: result.mediaUrl, type: result.mediaType };
+            else { alert('Gagal upload media'); removeCommentMedia(); }
+        }
+
+        function removeCommentMedia() { commentMediaFile = null; document.getElementById('commentMediaPreview').style.display = 'none'; document.getElementById('commentMediaInput').value = ''; }
+        
+        document.getElementById('submitComment')?.addEventListener('click', async () => {
+            const input = document.getElementById('commentInput');
+            const text = input.value.trim();
+            if ((!text && !commentMediaFile) || !commentsPostId) return;
+            showLoading();
+            const result = await api(`/api/post/${commentsPostId}/comment`, { method: 'POST', body: JSON.stringify({ text, mediaUrl: commentMediaFile?.url, mediaType: commentMediaFile?.type }) });
+            hideLoading();
+            if (result) { input.value = ''; removeCommentMedia(); showComments(commentsPostId); if (currentView === 'feed') renderFeed(); }
+        });
+
+        async function toggleFollow(userId) { showLoading(); const result = await api(`/api/user/${userId}/follow`, { method: 'POST' }); hideLoading(); if (result) renderProfile(userId); }
+        window.goToProfile = function(userId) { currentProfileUserId = userId; renderProfile(userId); };
+        window.showUserPosts = function(userId) { renderProfile(userId); };
+
+        async function showEditProfile() {
+            const modal = document.getElementById('editProfileModal');
+            document.getElementById('editBio').value = currentUser.bio || '';
+            document.getElementById('editAvatarPreview').src = currentUser.profilePic || 'https://via.placeholder.com/100';
+            document.getElementById('bioCount').textContent = (currentUser.bio || '').length;
+            document.getElementById('editBio').addEventListener('input', function() { document.getElementById('bioCount').textContent = this.value.length; });
+            
+            // Reset wallpaper variables
+            tempWallpaperFile = null;
+            tempWallpaperPreview = null;
+            
+            // Load wallpaper settings
+            await loadUserWallpaperSettings();
+            
+            modal.classList.add('active');
+        }
+
+        // Save profile changes
+        document.getElementById('saveProfileBtn')?.addEventListener('click', async () => {
+            const bio = document.getElementById('editBio').value;
+            const profilePic = document.getElementById('editProfilePicInput').files[0];
+            
+            showLoading();
+            
+            // Update bio
+            await api('/api/profile/update', { method: 'POST', body: JSON.stringify({ bio }) });
+            
+            // Update profile picture
+            if (profilePic) {
+                const formData = new FormData();
+                formData.append('profilePic', profilePic);
+                await apiForm('/api/profile/upload-pic', formData);
+            }
+            
+            // Update wallpaper settings
+            await saveWallpaperSettings();
+            
+            hideLoading();
+            await loadUser();
+            
+            // Reload profile to show new wallpaper
+            if (currentProfileUserId && currentProfileUserId === currentUser.id) {
+                renderProfile(currentUser.id);
+            } else if (currentView === 'profile') {
+                renderProfile(currentUser.id);
+            }
+            
+            document.getElementById('editProfileModal').classList.remove('active');
+        });
+
+        document.getElementById('cancelEditBtn')?.addEventListener('click', () => { document.getElementById('editProfileModal').classList.remove('active'); });
+        document.querySelectorAll('.modal').forEach(modal => { modal.addEventListener('click', (e) => { if (e.target === modal) modal.classList.remove('active'); }); });
+        document.getElementById('logoutBtn').onclick = async () => { showLoading(); await api('/api/logout', { method: 'POST' }); document.cookie = 'rememberToken=; path=/; expires=Thu, 01 Jan 1970 00:00:00 GMT'; hideLoading(); renderAuth(); };
+        document.querySelectorAll('.bottom-nav button').forEach(btn => { btn.onclick = () => navigate(btn.dataset.view); });
+
+        // Developer Panel Functions
+        window.showAdminPanel = async function() { if (!currentUser?.isAdmin) { alert('Akses ditolak! Hanya Developer yang dapat mengakses panel ini.'); return; } document.getElementById('adminModal').classList.add('active'); loadAdminStats(); };
+        document.getElementById('closeAdminPanelBtn')?.addEventListener('click', () => { document.getElementById('adminModal').classList.remove('active'); });
+        
+        async function loadAdminStats() {
+            const statsDiv = document.getElementById('adminStats');
+            statsDiv.innerHTML = '<div class="loading-spinner">Loading dashboard...</div>';
+            showLoading();
+            const data = await api('/api/admin/stats');
+            hideLoading();
+            if (data && data.stats) {
+                const stats = data.stats;
+                statsDiv.innerHTML = `
+                    <div class="admin-stats-grid">
+                        <div class="admin-stat-card"><div class="admin-stat-icon">👥</div><div class="admin-stat-number">${stats.totalUsers}</div><div class="admin-stat-label">Total Users</div><span class="admin-stat-trend up">+${Math.round(stats.totalUsers * 0.1)} minggu ini</span></div>
+                        <div class="admin-stat-card"><div class="admin-stat-icon">📷</div><div class="admin-stat-number">${stats.totalPosts}</div><div class="admin-stat-label">Total Posts</div><span class="admin-stat-trend up">+${Math.round(stats.totalPosts * 0.15)} minggu ini</span></div>
+                        <div class="admin-stat-card"><div class="admin-stat-icon">💬</div><div class="admin-stat-number">${stats.totalComments}</div><div class="admin-stat-label">Comments</div><span class="admin-stat-trend up">+${Math.round(stats.totalComments * 0.2)} minggu ini</span></div>
+                        <div class="admin-stat-card"><div class="admin-stat-icon">🎵</div><div class="admin-stat-number">${stats.totalMusic || 0}</div><div class="admin-stat-label">With Music</div></div>
+                        <div class="admin-stat-card"><div class="admin-stat-icon">⭐</div><div class="admin-stat-number">${stats.totalXP || 0}</div><div class="admin-stat-label">Total XP</div></div>
+                        <div class="admin-stat-card"><div class="admin-stat-icon">🏆</div><div class="admin-stat-number">${stats.avgLevel?.toFixed(1) || 1}</div><div class="admin-stat-label">Average Level</div></div>
+                    </div>
+                    <div class="admin-breakdown-card"><div class="admin-breakdown-title">📊 Media Breakdown</div>
+                        <div class="admin-breakdown-item"><span>📷 Images</span><span class="admin-breakdown-value">${stats.totalImages || 0}</span></div>
+                        <div class="admin-breakdown-bar"><div class="admin-breakdown-bar-fill" style="width: ${stats.totalImages && stats.totalMedia ? (stats.totalImages / stats.totalMedia * 100) : 0}%"></div></div>
+                        <div class="admin-breakdown-item"><span>🎬 Videos</span><span class="admin-breakdown-value">${stats.totalVideos || 0}</span></div>
+                        <div class="admin-breakdown-bar"><div class="admin-breakdown-bar-fill" style="width: ${stats.totalVideos && stats.totalMedia ? (stats.totalVideos / stats.totalMedia * 100) : 0}%"></div></div>
+                    </div>
+                    <div class="admin-breakdown-card"><div class="admin-breakdown-item"><span>👑 Developers</span><span class="admin-breakdown-value">${stats.totalAdmins}</span></div>
+                    <div class="admin-breakdown-item"><span>✅ Verified Users</span><span class="admin-breakdown-value">${stats.totalVerified}</span></div></div>
+                `;
+            }
+        }
+
+        async function loadAdminUsers() {
+            const usersDiv = document.getElementById('adminUsers');
+            usersDiv.innerHTML = '<div class="loading-spinner">Loading users...</div>';
+            showLoading();
+            const data = await api('/api/admin/users');
+            hideLoading();
+            if (data && data.users) {
+                let html = '<div style="overflow-x: auto;"><table class="admin-users-table"><thead><tr><th>User</th><th>Level</th><th>Posts</th><th>Status</th><th>Actions</th></tr></thead><tbody>';
+                data.users.forEach(user => {
+                    html += `<tr>
+                        <td><div class="admin-user-cell"><img src="${user.profilePic || 'https://via.placeholder.com/36'}"><div><strong>${escapeHtml(user.username)}</strong></div></div></td>
+                        <td>Lv.${user.level || 1}</td>
+                        <td>${user.posts || 0}</td>
+                        <td>${user.isVerified ? '✓ Verified' : ''} ${user.isAdmin ? '👑 Developer' : ''}</td>
+                        <td><button class="admin-action-btn verify" onclick="verifyUser('${user.id}')">Verify</button><button class="admin-action-btn make-admin" onclick="makeDeveloper('${user.id}')">Make Developer</button><button class="admin-action-btn badge" onclick="openAssignBadge('${user.id}')">🏷️ Badge</button></td>
+                    </tr>`;
+                });
+                html += '</tbody></table></div>';
+                usersDiv.innerHTML = html;
+            }
+        }
+
+        async function loadAdminPosts() {
+            const postsDiv = document.getElementById('adminPosts');
+            postsDiv.innerHTML = '<div class="loading-spinner">Loading posts...</div>';
+            showLoading();
+            const data = await api('/api/admin/posts');
+            hideLoading();
+            if (data && data.posts) {
+                let html = '<div class="admin-posts-list">';
+                data.posts.forEach(post => {
+                    html += `<div class="admin-post-item"><div class="admin-post-thumbnail">${post.mediaType === 'image' ? `<img src="${post.mediaUrl}">` : `<video src="${post.mediaUrl}" muted style="background:#000;"></video>`}</div><div class="admin-post-info"><strong>${escapeHtml(post.username)}</strong><div>${escapeHtml(post.caption?.substring(0,30) || '')}</div></div><button class="admin-delete-post-btn" onclick="deletePostAsDeveloper('${post.id}')">×</button></div>`;
+                });
+                html += '</div>';
+                postsDiv.innerHTML = html;
+            }
+        }
+
+        async function loadAdminBadges() {
+            const badgesDiv = document.getElementById('adminBadges');
+            badgesDiv.innerHTML = '<div class="loading-spinner">Loading badges...</div>';
+            showLoading();
+            const data = await api('/api/admin/badges');
+            hideLoading();
+            if (data && data.badges) {
+                let html = '<div class="badges-admin-header"><h4>🏷️ All Custom Badges</h4><button class="create-badge-btn" onclick="openAssignBadge()">➕ Create Badge</button></div><div class="badges-list">';
+                if (data.badges.length === 0) html += '<div class="empty-state">Belum ada badge yang diassign</div>';
+                else {
+                    data.badges.forEach(badge => {
+                        html += `<div class="badge-card"><div class="badge-info"><div class="badge-icon">${badge.icon}</div><div class="badge-details"><h5>${escapeHtml(badge.name)}</h5><p class="badge-user">👤 ${escapeHtml(badge.username || badge.userId)}</p></div></div><div class="badge-actions"><button class="badge-delete-btn" onclick="removeBadgeFromUser('${badge.userId}', '${badge.name.replace(/'/g, "\\'")}')">×</button></div></div>`;
+                    });
+                }
+                html += '</div>';
+                badgesDiv.innerHTML = html;
+            }
+        }
+
+        window.openAssignBadge = function(userId = '') { 
+            document.getElementById('assignBadgeUserId').value = userId; 
+            document.getElementById('assignBadgeName').value = ''; 
+            document.getElementById('assignBadgeIcon').value = '🏷️'; 
+            document.getElementById('assignBadgeModal').classList.add('active');
+            updateBadgePreview();
+        };
+        
+        function updateBadgePreview() {
+            const name = document.getElementById('assignBadgeName').value || 'Nama Badge';
+            const icon = document.getElementById('assignBadgeIcon').value || '🏷️';
+            const color = document.getElementById('assignBadgeColor').value;
+            const preview = document.getElementById('badgePreview');
+            if (preview) {
+                preview.innerHTML = `${icon} ${escapeHtml(name)}`;
+                preview.style.background = `${color}20`;
+                preview.style.color = color;
+                preview.style.border = `1px solid ${color}`;
+            }
+        }
+        
+        document.getElementById('assignBadgeName')?.addEventListener('input', updateBadgePreview);
+        document.getElementById('assignBadgeIcon')?.addEventListener('input', updateBadgePreview);
+        document.getElementById('assignBadgeColor')?.addEventListener('change', updateBadgePreview);
+        
+        document.getElementById('confirmAssignBadge')?.addEventListener('click', async () => {
+            const userId = document.getElementById('assignBadgeUserId').value.trim();
+            const badgeName = document.getElementById('assignBadgeName').value.trim();
+            const badgeIcon = document.getElementById('assignBadgeIcon').value.trim();
+            const badgeColor = document.getElementById('assignBadgeColor').value;
+            if (!userId || !badgeName) { alert('User ID dan nama badge harus diisi!'); return; }
+            showLoading();
+            const result = await api('/api/admin/assign-badge', { method: 'POST', body: JSON.stringify({ userId, badgeName, badgeIcon, badgeColor }) });
+            hideLoading();
+            if (result?.success) { alert('Badge berhasil diassign!'); document.getElementById('assignBadgeModal').classList.remove('active'); loadAdminUsers(); loadAdminBadges(); }
+            else alert(result?.error || 'Gagal assign badge');
+        });
+        
+        window.removeBadgeFromUser = async function(userId, badgeName) { 
+            if (!confirm(`Hapus badge "${badgeName}"?`)) return; 
+            showLoading(); 
+            const result = await api('/api/admin/remove-badge', { method: 'POST', body: JSON.stringify({ userId, badgeName }) }); 
+            hideLoading(); 
+            if (result?.success) { alert('Badge berhasil dihapus!'); loadAdminUsers(); loadAdminBadges(); } 
+        };
+        
+        window.verifyUser = async function(userId) { if (!confirm('Verifikasi user ini?')) return; showLoading(); await api(`/api/admin/verify/${userId}`, { method: 'POST' }); hideLoading(); loadAdminUsers(); };
+        window.makeDeveloper = async function(userId) { if (!confirm('Jadikan user ini developer?')) return; showLoading(); await api(`/api/admin/make-admin/${userId}`, { method: 'POST' }); hideLoading(); loadAdminUsers(); };
+        window.deletePostAsDeveloper = async function(postId) { if (!confirm('Hapus postingan ini?')) return; showLoading(); await api(`/api/admin/post/${postId}`, { method: 'DELETE' }); hideLoading(); loadAdminPosts(); if (currentView === 'feed') renderFeed(); };
+        
+        document.querySelectorAll('.admin-tab').forEach(tab => { tab.addEventListener('click', () => { document.querySelectorAll('.admin-tab').forEach(t => t.classList.remove('active')); tab.classList.add('active'); const tabName = tab.dataset.adminTab; document.querySelectorAll('.admin-section').forEach(s => s.classList.remove('active')); document.getElementById(`admin${tabName.charAt(0).toUpperCase() + tabName.slice(1)}`).classList.add('active'); if (tabName === 'users') loadAdminUsers(); else if (tabName === 'posts') loadAdminPosts(); else if (tabName === 'badges') loadAdminBadges(); else loadAdminStats(); }); });
+        
+        document.getElementById('editProfilePicInput')?.addEventListener('change', (e) => { if (e.target.files[0]) { const url = URL.createObjectURL(e.target.files[0]); document.getElementById('editAvatarPreview').src = url; } });
+        
+        // Initialize wallpaper settings when modal opens
+        const editModal = document.getElementById('editProfileModal');
+        if (editModal) {
+            editModal.addEventListener('click', (e) => {
+                if (e.target === editModal) editModal.classList.remove('active');
+            });
+        }
+        
+        initTheme();
+        initWallpaperSettings();
+        window.onload = async () => { await loadUser(); };
+    </script>
+</body>
+</html>

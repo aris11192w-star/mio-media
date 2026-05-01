@@ -1,0 +1,79 @@
+{
+  "user_1771417685649_o7knqdnbj": {
+    "id": "user_1771417685649_o7knqdnbj",
+    "username": "aris",
+    "email": "",
+    "profilePic": "/uploads/profiles/user_1771417685649_o7knqdnbj-profilePic-1777495821267-289255659.jpeg",
+    "wallpaper": "/uploads/wallpapers/wallpaper-user_1771417685649_o7knqdnbj-1777495821580-226637344.jpeg",
+    "bio": "Welcome you ",
+    "followers": 1,
+    "following": 1,
+    "posts": 0,
+    "createdAt": "2026-02-18T12:28:05.649Z",
+    "wallpaperSettings": {
+      "type": "image",
+      "value": "/uploads/wallpapers/wallpaper-user_1771417685649_o7knqdnbj-1777495821580-226637344.jpeg",
+      "blur": false
+    }
+  },
+  "user_1771417959854_zmmrpb6md": {
+    "id": "user_1771417959854_zmmrpb6md",
+    "username": "Bella",
+    "email": "",
+    "profilePic": "/uploads/profiles/user_1771417959854_zmmrpb6md-profilePic-1771441155604-510642805.jpg",
+    "wallpaper": "",
+    "bio": "",
+    "followers": 1,
+    "following": 0,
+    "posts": 0,
+    "createdAt": "2026-02-18T12:32:39.854Z"
+  },
+  "user_1771418057348_navoolftq": {
+    "id": "user_1771418057348_navoolftq",
+    "username": "Arisdev",
+    "email": "",
+    "profilePic": "/uploads/profiles/user_1771418057348_navoolftq-profilePic-1771418609975-784921504.jpg",
+    "wallpaper": "/uploads/profiles/user_1771418057348_navoolftq-wallpaper-1771418610858-464351658.jpg",
+    "bio": "",
+    "followers": 0,
+    "following": 1,
+    "posts": 0,
+    "createdAt": "2026-02-18T12:34:17.348Z"
+  },
+  "user_1771421873619_jugki90c0": {
+    "id": "user_1771421873619_jugki90c0",
+    "username": "Gggd",
+    "email": "",
+    "profilePic": "",
+    "wallpaper": "",
+    "bio": "",
+    "followers": 0,
+    "following": 0,
+    "posts": 0,
+    "createdAt": "2026-02-18T13:37:53.619Z"
+  },
+  "user_1771489084404_ms554daq1": {
+    "id": "user_1771489084404_ms554daq1",
+    "username": "Violet",
+    "email": "",
+    "profilePic": "/uploads/profiles/user_1771489084404_ms554daq1-profilePic-1771489144478-226138567.jpg",
+    "wallpaper": "/uploads/profiles/user_1771489084404_ms554daq1-wallpaper-1771489150142-899720012.jpg",
+    "bio": "Hehe",
+    "followers": 0,
+    "following": 0,
+    "posts": 0,
+    "createdAt": "2026-02-19T08:18:04.405Z"
+  },
+  "user_1771517716638_1sz7cg9s2": {
+    "id": "user_1771517716638_1sz7cg9s2",
+    "username": "Nixon",
+    "email": "",
+    "profilePic": "/uploads/profiles/user_1771517716638_1sz7cg9s2-profilePic-1771517795106-164406433.png",
+    "wallpaper": "/uploads/profiles/user_1771517716638_1sz7cg9s2-wallpaper-1771517798080-687985309.jpg",
+    "bio": "",
+    "followers": 0,
+    "following": 0,
+    "posts": 0,
+    "createdAt": "2026-02-19T16:15:16.638Z"
+  }
+}

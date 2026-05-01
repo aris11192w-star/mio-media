@@ -1,0 +1,20 @@
+{
+  "followers": {
+    "user_1771417685649_o7knqdnbj": [
+      "user_1771418057348_navoolftq"
+    ],
+    "user_1771418057348_navoolftq": [],
+    "user_1771417959854_zmmrpb6md": [
+      "user_1771417685649_o7knqdnbj"
+    ]
+  },
+  "following": {
+    "user_1771418057348_navoolftq": [
+      "user_1771417685649_o7knqdnbj"
+    ],
+    "user_1771417685649_o7knqdnbj": [
+      "user_1771417959854_zmmrpb6md"
+    ]
+  },
+  "followRequests": {}
+}

@@ -1,0 +1,50 @@
+{
+  "users": [
+    {
+      "id": "user_1771417685649_o7knqdnbj",
+      "username": "aris",
+      "password": "$2b$10$GM0K73BfW1/ObRwW9fKmquhgIqSjRVn8cYIUP7fGUNvcDCa63bdfW",
+      "email": "",
+      "createdAt": "2026-02-18T12:28:05.649Z"
+    },
+    {
+      "id": "user_1771417959854_zmmrpb6md",
+      "username": "Bella",
+      "password": "$2b$10$R8WdmfVlYHrdENGxn6WTq.a8HLq0QpdM7f1nnnMs0l8h3PyqGQn5u",
+      "email": "",
+      "createdAt": "2026-02-18T12:32:39.854Z"
+    },
+    {
+      "id": "user_1771418057348_navoolftq",
+      "username": "Arisdev",
+      "password": "$2b$10$bugLpOEjagKaD.tcHzdWZOCxIJ3VBcRHs9cqj1.W6Kjuj/j8Tz/0W",
+      "email": "",
+      "createdAt": "2026-02-18T12:34:17.348Z"
+    },
+    {
+      "id": "user_1771421873619_jugki90c0",
+      "username": "Gggd",
+      "password": "$2b$10$QJ4.HGWKkIanj6v8yDGVV.kUiEVu1JlUeIBoY08DDVUMuzTg0Kp82",
+      "email": "",
+      "createdAt": "2026-02-18T13:37:53.619Z"
+    },
+    {
+      "id": "user_1771489084404_ms554daq1",
+      "username": "Violet",
+      "password": "$2a$10$QvwWf4k08FGQMNMSHAVVYuqLZrTZk7e7d8KrWXRU7Eo4uRJIXTuP6",
+      "email": "",
+      "createdAt": "2026-02-19T08:18:04.405Z"
+    },
+    {
+      "id": "user_1771517716638_1sz7cg9s2",
+      "username": "Nixon",
+      "password": "$2a$10$0.bysLuQwyOCD7D4dHpyputxZmZFDFT56FIPQQIfZSh2ow9Cz1FOK",
+      "email": "",
+      "createdAt": "2026-02-19T16:15:16.638Z"
+    }
+  ],
+  "adminUsers": [
+    "user_1771417685649_o7knqdnbj",
+    "user_1771417959854_zmmrpb6md"
+  ]
+}

@@ -1,0 +1,40 @@
+{
+  "savedLogins": [],
+  "rememberTokens": {
+    "535dffb5bfeb13673dbf57911a8a34c4374be014c6f8f2fd33b3e1c1dc356d14": {
+      "userId": "user_1771417685649_o7knqdnbj",
+      "username": "aris",
+      "expires": 1774167395634
+    },
+    "73143c206b401c8e1614e4b90f7197f7f2b77fa302d0fb785586fd2225a437ea": {
+      "userId": "user_1771417959854_zmmrpb6md",
+      "username": "Bella",
+      "expires": 1774114954308
+    },
+    "c7b66181a0ad110adf8aebf598d41bd4be7234f861671709c1485307852fce81": {
+      "userId": "user_1771489084404_ms554daq1",
+      "username": "Violet",
+      "expires": 1774081089834
+    },
+    "c7905b1cd1fc28eab5c8fbd3ef72afa7d9f3e5bff3f25fe643d2a928126562e8": {
+      "userId": "user_1771417685649_o7knqdnbj",
+      "username": "aris",
+      "expires": 1774165599130
+    },
+    "a04d0b6fe0234aa4f08c554b258936163617c460317f8e1b036f1f783bc1c6d4": {
+      "userId": "user_1771417685649_o7knqdnbj",
+      "username": "aris",
+      "expires": 1779952039691
+    },
+    "6492add5eb0c7c9a7805c3c70483933467c2701b914f03eed30a962f634eb8a6": {
+      "userId": "user_1771417685649_o7knqdnbj",
+      "username": "aris",
+      "expires": 1779953971578
+    },
+    "98f35699332cac6b7414e308ea56dc7955c2f0fde5b6143a348376bc818feba1": {
+      "userId": "user_1771417685649_o7knqdnbj",
+      "username": "aris",
+      "expires": 1780087539436
+    }
+  }
+}

@@ -1,0 +1,10 @@
+{
+  "customBadges": {},
+  "badgeColors": {
+    "gold": "#FFD700",
+    "silver": "#C0C0C0",
+    "bronze": "#CD7F32",
+    "platinum": "#E5E4E2",
+    "diamond": "#B9F2FF"
+  }
+}
